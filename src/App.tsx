@@ -52,11 +52,10 @@ import {
   cleanReaderMarkdown,
   summarizeMarkdown,
 } from './core/content'
-import { getAlias, setAlias } from './core/alias'
+import { aliasInitial, getAlias, setAlias } from './core/alias'
 import { initAnalytics, track, trackPageView, bucket } from './core/analytics'
-import {
-  WordFrame,
-} from './skins/shared'
+import { WordFrame } from '@sneakread/react/word'
+import '@sneakread/react/word/style.css'
 import { ExcelBudgetSkin } from './skins/excel'
 import { VscMenuBar, ActivityBar } from './skins/vscode'
 import { getSkin, skins, skinById, SkinBrandLogo } from './skins'
@@ -2361,9 +2360,11 @@ function WordWelcome(props: HomeProps) {
   return (
     <WordFrame
       fileName={`${tr(props.lang, 'brand')} — Getting Started.docx`}
-      statusWords={approxWelcomeWords(props.lang)}
+      wordCount={approxWelcomeWords(props.lang)}
+      locale={props.lang}
+      accountInitial={aliasInitial()}
     >
-      <article className="paper welcome-paper markdown-body">
+      <article className="welcome-paper markdown-body">
         <HomeContent {...props} />
       </article>
     </WordFrame>

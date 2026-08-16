@@ -12,12 +12,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-ssr.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "build:client": "tsc -b && vite build",
+    "predev": "pnpm --filter @sneakread/react build",
+    "build": "pnpm --filter @sneakread/react build && tsc -b && vite build && vite build --ssr src/entry-ssr.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:client": "pnpm --filter @sneakread/react build && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@sneakread/react": "workspace:*",
     "@fluentui/react-components": "^9.74.3",
     "@fluentui/react-icons": "^2.0.316",
     "@fontsource/arimo": "^5.2.8",

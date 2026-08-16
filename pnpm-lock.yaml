@@ -35,6 +35,9 @@ importers:
       '@silevis/reactgrid':
         specifier: ^4.1.17
         version: 4.1.17(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@sneakread/react':
+        specifier: workspace:*
+        version: link:packages/react
       '@vscode/codicons':
         specifier: ^0.0.45
         version: 0.0.45
@@ -75,6 +78,28 @@ importers:
       oxlint:
         specifier: ^1.71.0
         version: 1.72.0
+      typescript:
+        specifier: ~6.0.2
+        version: 6.0.3
+      vite:
+        specifier: ^8.1.1
+        version: 8.1.3(@types/node@24.13.2)(sass@1.101.0)
+
+  packages/react:
+    dependencies:
+      '@fluentui/react-icons':
+        specifier: ^2.0.316
+        version: 2.0.316(react@18.3.1)
+      react:
+        specifier: '>=18'
+        version: 18.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^18.3.18
+        version: 18.3.18
+      '@vitejs/plugin-react':
+        specifier: ^6.0.3
+        version: 6.0.3(vite@8.1.3(@types/node@24.13.2)(sass@1.101.0))
       typescript:
         specifier: ~6.0.2
         version: 6.0.3
