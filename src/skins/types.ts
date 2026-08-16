@@ -18,11 +18,7 @@ export type SkinDefinition = {
   accent: string
   /** 1–2 char glyph for the favicon tile. Defaults to the first letter of `label`. */
   faviconGlyph?: string
-  /**
-   * Locale overrides for `label`/`appName`. Only Feishu/Lark needs it — the app is
-   * literally rebranded by region (飞书/飞书文档 in zh, Lark/Lark Docs in en). Every
-   * other disguise is named the same worldwide, so leave this undefined.
-   */
+  /** Locale overrides for product names that differ by region. */
   i18nNames?: Partial<Record<Lang, SkinLocaleName>>
   /** The disguise. Receives the document to render as that app. */
   Surface: ComponentType<{ doc: DocumentRecord }>

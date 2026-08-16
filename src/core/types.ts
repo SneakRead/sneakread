@@ -50,9 +50,8 @@ export type DocumentRecord = ReaderDoc & {
   lastSyncedAt: string
 }
 
-// A locale override for a skin's user-facing name. Only Feishu/Lark needs this
-// (飞书/飞书文档 in zh, Lark/Lark Docs in en) — every other app is named the
-// same worldwide, so `i18nNames` stays undefined for them.
+// A locale override for a skin's user-facing name. Most brands stay unchanged;
+// use this for product names that have a real regional name, such as Google 文档.
 export type SkinLocaleName = { label: string; appName: string }
 
 export type Skin = {

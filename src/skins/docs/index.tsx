@@ -157,6 +157,9 @@ const docs: SkinDefinition = {
   fileExtension: 'gdoc',
   accent: '#4285f4',
   faviconGlyph: 'D',
+  i18nNames: {
+    zh: { label: 'Google 文档', appName: 'Google 文档' },
+  },
   Surface: DocsSkin,
 }
 export default docs
