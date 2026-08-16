@@ -1860,10 +1860,6 @@ kbd {
   font-family: 'Segoe UI', var(--sans);
 }
 
-.word {
-  grid-template-rows: 34px 32px auto 22px minmax(0, 1fr) 24px;
-}
-
 .excel {
   grid-template-rows: 34px 32px auto 30px minmax(0, 1fr) auto 24px;
 }
@@ -1935,9 +1931,6 @@ kbd {
   color: rgba(255, 255, 255, 0.6);
 }
 
-.word-title {
-  background: #2b579a;
-}
 .excel-title {
   background: #107c41;
 }
@@ -2286,18 +2279,6 @@ kbd {
   flex: 0 1 auto;
 }
 
-.word-ruler {
-  background: repeating-linear-gradient(
-      90deg,
-      #eef1f6,
-      #eef1f6 1px,
-      transparent 1px,
-      transparent 32px
-    ),
-    #eaeaea;
-  border-bottom: 1px solid #d2d0ce;
-}
-
 .paper-canvas {
   min-height: 0;
   overflow: auto;
@@ -2330,9 +2311,6 @@ kbd {
   font-size: 12px;
 }
 
-.word-status {
-  background: #2b579a;
-}
 .excel-status {
   background: #107c41;
 }
@@ -5770,7 +5748,6 @@ kbd {
 @media (max-width: 760px) {
   /* Office family: keep the colored title bar + tab strip, drop the deep ribbon */
   .ms-ribbon,
-  .word-ruler,
   .ms-search,
   .ms-qat .ms-autosave,
   .ms-doctitle-sub {
