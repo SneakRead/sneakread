@@ -1,15 +1,9 @@
 /* ================================================================== *
  * Microsoft Teams (new Teams, work/school — light theme)
- * Scoped under .teams, tm- prefix. Ships with the skin; no shared edits.
+ * Scoped under .sr-teams, tm- prefix. Ships with the skin; no shared edits.
  * ================================================================== */
 
-.stage > .teams {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-}
-
-.teams {
+.sr-teams {
   --tm-accent: #5b5fc7;
   --tm-accent-deep: #4f52b2;
   --tm-accent-soft: #e8ebfa;
@@ -17,6 +11,8 @@
   --tm-muted: #616161;
   --tm-line: #e0e0e0;
   --tm-chrome: #f0f0f0;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -31,7 +27,7 @@
 /* ------------------------------------------------------------------ *
  * Title bar
  * ------------------------------------------------------------------ */
-.teams .tm-titlebar {
+.sr-teams .tm-titlebar {
   flex: 0 0 48px;
   display: flex;
   align-items: center;
@@ -39,13 +35,13 @@
   background: var(--tm-chrome);
   border-bottom: 1px solid #e5e5e5;
 }
-.teams .tm-title-left {
+.sr-teams .tm-title-left {
   flex: 1;
   display: flex;
   align-items: center;
   gap: 2px;
 }
-.teams .tm-navbtn {
+.sr-teams .tm-navbtn {
   display: grid;
   place-items: center;
   width: 32px;
@@ -56,13 +52,13 @@
   color: #424242;
   cursor: pointer;
 }
-.teams .tm-navbtn:hover {
+.sr-teams .tm-navbtn:hover {
   background: #e5e5e5;
 }
-.teams .tm-navbtn.is-dim {
+.sr-teams .tm-navbtn.is-dim {
   color: #a6a6a6;
 }
-.teams .tm-search {
+.sr-teams .tm-search {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,14 +72,14 @@
   font-size: 13px;
   cursor: text;
 }
-.teams .tm-title-right {
+.sr-teams .tm-title-right {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
 }
-.teams .tm-titlebar-ic {
+.sr-teams .tm-titlebar-ic {
   display: grid;
   place-items: center;
   width: 32px;
@@ -94,10 +90,10 @@
   color: #424242;
   cursor: pointer;
 }
-.teams .tm-titlebar-ic:hover {
+.sr-teams .tm-titlebar-ic:hover {
   background: #e5e5e5;
 }
-.teams .tm-me {
+.sr-teams .tm-me {
   position: relative;
   display: grid;
   place-items: center;
@@ -109,7 +105,7 @@
   font-size: 12px;
   font-weight: 600;
 }
-.teams .tm-presence {
+.sr-teams .tm-presence {
   position: absolute;
   right: -2px;
   bottom: -2px;
@@ -119,21 +115,21 @@
   background: #13a10e;
   border: 2px solid var(--tm-chrome);
 }
-.teams .tm-winbtns {
+.sr-teams .tm-winbtns {
   display: flex;
   align-self: stretch;
   margin-left: 6px;
 }
-.teams .tm-winbtn {
+.sr-teams .tm-winbtn {
   display: grid;
   place-items: center;
   width: 44px;
   color: #333;
 }
-.teams .tm-winbtn:hover {
+.sr-teams .tm-winbtn:hover {
   background: #e0e0e0;
 }
-.teams .tm-winbtn-close:hover {
+.sr-teams .tm-winbtn-close:hover {
   background: #c42b1c;
   color: #fff;
 }
@@ -141,14 +137,14 @@
 /* ------------------------------------------------------------------ *
  * Layout: app rail + teams pane + channel view
  * ------------------------------------------------------------------ */
-.teams .tm-body {
+.sr-teams .tm-body {
   flex: 1;
   display: flex;
   min-height: 0;
 }
 
 /* Left app rail */
-.teams .tm-rail {
+.sr-teams .tm-rail {
   flex: 0 0 68px;
   display: flex;
   flex-direction: column;
@@ -157,7 +153,7 @@
   padding-top: 6px;
   background: var(--tm-chrome);
 }
-.teams .tm-rail-btn {
+.sr-teams .tm-rail-btn {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -172,14 +168,14 @@
   line-height: 1;
   cursor: pointer;
 }
-.teams .tm-rail-btn:hover {
+.sr-teams .tm-rail-btn:hover {
   color: #242424;
 }
-.teams .tm-rail-btn.is-active {
+.sr-teams .tm-rail-btn.is-active {
   color: var(--tm-accent-deep);
   font-weight: 600;
 }
-.teams .tm-rail-btn.is-active::before {
+.sr-teams .tm-rail-btn.is-active::before {
   content: '';
   position: absolute;
   left: 0;
@@ -191,7 +187,7 @@
 }
 
 /* Teams list pane */
-.teams .tm-side {
+.sr-teams .tm-side {
   flex: 0 0 280px;
   display: flex;
   flex-direction: column;
@@ -202,22 +198,22 @@
   border-radius: 8px 8px 0 0;
   margin-top: 2px;
 }
-.teams .tm-side-head {
+.sr-teams .tm-side-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 12px 8px 16px;
 }
-.teams .tm-side-head > b {
+.sr-teams .tm-side-head > b {
   font-size: 16px;
   font-weight: 700;
 }
-.teams .tm-side-icons {
+.sr-teams .tm-side-icons {
   display: flex;
   gap: 2px;
   color: #424242;
 }
-.teams .tm-side-icon {
+.sr-teams .tm-side-icon {
   display: grid;
   place-items: center;
   width: 28px;
@@ -225,16 +221,16 @@
   border-radius: 4px;
   cursor: pointer;
 }
-.teams .tm-side-icon:hover {
+.sr-teams .tm-side-icon:hover {
   background: #f5f5f5;
 }
-.teams .tm-side-scroll {
+.sr-teams .tm-side-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding-bottom: 12px;
 }
-.teams .tm-team {
+.sr-teams .tm-team {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -243,14 +239,14 @@
   border-radius: 6px;
   cursor: pointer;
 }
-.teams .tm-team:hover {
+.sr-teams .tm-team:hover {
   background: #f5f5f5;
 }
-.teams .tm-team-chev {
+.sr-teams .tm-team-chev {
   flex: none;
   color: var(--tm-muted);
 }
-.teams .tm-team-av {
+.sr-teams .tm-team-av {
   flex: none;
   display: grid;
   place-items: center;
@@ -262,20 +258,20 @@
   font-size: 11px;
   font-weight: 600;
 }
-.teams .tm-team > b {
+.sr-teams .tm-team > b {
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.teams .tm-chans {
+.sr-teams .tm-chans {
   display: flex;
   flex-direction: column;
   gap: 1px;
   padding: 2px 8px 0;
 }
-.teams .tm-chan {
+.sr-teams .tm-chan {
   padding: 6px 10px 6px 54px;
   border-radius: 6px;
   font-size: 14px;
@@ -285,17 +281,17 @@
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.teams .tm-chan:hover {
+.sr-teams .tm-chan:hover {
   background: #f5f5f5;
 }
-.teams .tm-chan.is-active {
+.sr-teams .tm-chan.is-active {
   background: var(--tm-accent-soft);
   color: var(--tm-accent-deep);
   font-weight: 600;
 }
 
 /* Channel view */
-.teams .tm-main {
+.sr-teams .tm-main {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -309,7 +305,7 @@
   margin-top: 2px;
   margin-right: 2px;
 }
-.teams .tm-chan-head {
+.sr-teams .tm-chan-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -318,10 +314,10 @@
   background: #fff;
   border-radius: 0 8px 0 0;
 }
-.teams .tm-chan-title {
+.sr-teams .tm-chan-title {
   min-width: 0;
 }
-.teams .tm-chan-title b {
+.sr-teams .tm-chan-title b {
   display: block;
   font-size: 18px;
   font-weight: 700;
@@ -329,16 +325,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.teams .tm-chan-actions {
+.sr-teams .tm-chan-actions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.teams .tm-members {
+.sr-teams .tm-members {
   display: flex;
   align-items: center;
 }
-.teams .tm-members > span {
+.sr-teams .tm-members > span {
   display: grid;
   place-items: center;
   width: 24px;
@@ -350,16 +346,16 @@
   font-size: 10px;
   font-weight: 600;
 }
-.teams .tm-members > span:first-child {
+.sr-teams .tm-members > span:first-child {
   margin-left: 0;
 }
-.teams .tm-members > em {
+.sr-teams .tm-members > em {
   margin-left: 4px;
   font-style: normal;
   font-size: 12px;
   color: var(--tm-muted);
 }
-.teams .tm-meet {
+.sr-teams .tm-meet {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -373,10 +369,10 @@
   font-weight: 600;
   cursor: pointer;
 }
-.teams .tm-meet:hover {
+.sr-teams .tm-meet:hover {
   background: #f5f5fc;
 }
-.teams .tm-chan-more {
+.sr-teams .tm-chan-more {
   display: grid;
   place-items: center;
   width: 32px;
@@ -387,12 +383,12 @@
   color: #424242;
   cursor: pointer;
 }
-.teams .tm-chan-more:hover {
+.sr-teams .tm-chan-more:hover {
   background: #f5f5f5;
 }
 
 /* Tab strip: Posts / Files / Notes / + */
-.teams .tm-tabs {
+.sr-teams .tm-tabs {
   display: flex;
   align-items: center;
   gap: 2px;
@@ -400,21 +396,21 @@
   background: #fff;
   border-bottom: 1px solid var(--tm-line);
 }
-.teams .tm-tab {
+.sr-teams .tm-tab {
   position: relative;
   padding: 8px 10px 10px;
   font-size: 13px;
   color: #424242;
   cursor: pointer;
 }
-.teams .tm-tab:hover {
+.sr-teams .tm-tab:hover {
   color: #242424;
 }
-.teams .tm-tab.is-active {
+.sr-teams .tm-tab.is-active {
   color: var(--tm-accent-deep);
   font-weight: 600;
 }
-.teams .tm-tab.is-active::after {
+.sr-teams .tm-tab.is-active::after {
   content: '';
   position: absolute;
   left: 8px;
@@ -424,7 +420,7 @@
   border-radius: 3px 3px 0 0;
   background: var(--tm-accent-deep);
 }
-.teams .tm-tab-add {
+.sr-teams .tm-tab-add {
   display: grid;
   place-items: center;
   padding: 4px 8px;
@@ -434,22 +430,22 @@
 /* ------------------------------------------------------------------ *
  * Post stream
  * ------------------------------------------------------------------ */
-.teams .tm-stream {
+.sr-teams .tm-stream {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding: 14px 24px 44px;
   background: #f0f0f0;
 }
-.teams .tm-stream-col {
+.sr-teams .tm-stream-col {
   max-width: 880px;
   margin: 0 auto;
 }
-.teams .tm-switch {
+.sr-teams .tm-switch {
   justify-content: center;
   margin-bottom: 10px;
 }
-.teams .tm-day {
+.sr-teams .tm-day {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -457,21 +453,21 @@
   color: var(--tm-muted);
   font-size: 12px;
 }
-.teams .tm-day > span {
+.sr-teams .tm-day > span {
   padding: 2px 12px;
   border: 1px solid #e0e0e0;
   border-radius: 999px;
   background: #fff;
 }
-.teams .tm-day::before,
-.teams .tm-day::after {
+.sr-teams .tm-day::before,
+.sr-teams .tm-day::after {
   content: '';
   flex: 1;
   border-top: 1px solid #dcdcdc;
 }
 
 /* Post card */
-.teams .tm-post {
+.sr-teams .tm-post {
   overflow: hidden;
   background: #fff;
   border-radius: 8px;
@@ -479,15 +475,15 @@
     0 1.6px 3.6px rgba(0, 0, 0, 0.07),
     0 0.3px 0.9px rgba(0, 0, 0, 0.05);
 }
-.teams .tm-post-main {
+.sr-teams .tm-post-main {
   padding: 16px 20px 14px;
 }
-.teams .tm-post-head {
+.sr-teams .tm-post-head {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.teams .tm-av {
+.sr-teams .tm-av {
   flex: none;
   display: grid;
   place-items: center;
@@ -498,22 +494,22 @@
   font-size: 14px;
   font-weight: 600;
 }
-.teams .tm-av-sm {
+.sr-teams .tm-av-sm {
   width: 28px;
   height: 28px;
   font-size: 11px;
 }
-.teams .tm-post-who {
+.sr-teams .tm-post-who {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.teams .tm-post-who b {
+.sr-teams .tm-post-who b {
   font-size: 14px;
   font-weight: 700;
 }
-.teams .tm-bot {
+.sr-teams .tm-bot {
   padding: 0 4px;
   border: 1px solid #d1d1d1;
   border-radius: 3px;
@@ -524,12 +520,12 @@
   line-height: 15px;
   letter-spacing: 0.02em;
 }
-.teams .tm-time {
+.sr-teams .tm-time {
   font-size: 12px;
   color: var(--tm-muted);
   white-space: nowrap;
 }
-.teams .tm-post-title {
+.sr-teams .tm-post-title {
   margin: 12px 0 6px;
   font-size: 20px;
   font-weight: 700;
@@ -538,39 +534,39 @@
 }
 
 /* Article body — Segoe-flavored markdown, Teams-purple links */
-.teams .tm-post-body {
+.sr-teams .tm-post-body {
   font-family: inherit;
   font-size: 14px;
   line-height: 1.55;
   color: var(--tm-text);
 }
-.teams .tm-post-body a {
+.sr-teams .tm-post-body a {
   color: var(--tm-accent);
 }
-.teams .tm-post-body h1 {
+.sr-teams .tm-post-body h1 {
   font-size: 22px;
 }
-.teams .tm-post-body h2 {
+.sr-teams .tm-post-body h2 {
   font-size: 18px;
 }
-.teams .tm-post-body h3 {
+.sr-teams .tm-post-body h3 {
   font-size: 16px;
 }
-.teams .tm-post-body img {
+.sr-teams .tm-post-body img {
   border-radius: 6px;
 }
-.teams .tm-post-body blockquote {
+.sr-teams .tm-post-body blockquote {
   background: #f5f5f5;
   border-left: 3px solid #c7c9e8;
 }
 
 /* Reactions */
-.teams .tm-reacts {
+.sr-teams .tm-reacts {
   display: flex;
   gap: 6px;
   margin-top: 14px;
 }
-.teams .tm-react {
+.sr-teams .tm-react {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -582,12 +578,12 @@
   color: #424242;
   cursor: pointer;
 }
-.teams .tm-react:hover {
+.sr-teams .tm-react:hover {
   border-color: var(--tm-accent);
 }
 
 /* Folded reply summary + replies */
-.teams .tm-fold {
+.sr-teams .tm-fold {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -598,13 +594,13 @@
   font-weight: 600;
   cursor: pointer;
 }
-.teams .tm-fold:hover {
+.sr-teams .tm-fold:hover {
   background: #fafafa;
 }
-.teams .tm-fold-avs {
+.sr-teams .tm-fold-avs {
   display: flex;
 }
-.teams .tm-fold-avs span {
+.sr-teams .tm-fold-avs span {
   display: grid;
   place-items: center;
   width: 20px;
@@ -616,37 +612,37 @@
   font-size: 9px;
   font-weight: 600;
 }
-.teams .tm-fold-avs span:first-child {
+.sr-teams .tm-fold-avs span:first-child {
   margin-left: 0;
 }
-.teams .tm-reply {
+.sr-teams .tm-reply {
   display: flex;
   gap: 10px;
   padding: 6px 20px;
 }
-.teams .tm-reply-main {
+.sr-teams .tm-reply-main {
   min-width: 0;
 }
-.teams .tm-reply-who {
+.sr-teams .tm-reply-who {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.teams .tm-reply-who b {
+.sr-teams .tm-reply-who b {
   font-size: 13px;
   font-weight: 700;
 }
-.teams .tm-reply-text {
+.sr-teams .tm-reply-text {
   margin-top: 1px;
   font-size: 14px;
   color: var(--tm-text);
 }
 
 /* Reply input */
-.teams .tm-replybox {
+.sr-teams .tm-replybox {
   padding: 10px 20px 16px;
 }
-.teams .tm-replybox-inner {
+.sr-teams .tm-replybox-inner {
   padding: 8px 12px;
   border: 1px solid #d1d1d1;
   border-radius: 6px;
@@ -655,6 +651,6 @@
   font-size: 14px;
   cursor: text;
 }
-.teams .tm-replybox-inner:hover {
+.sr-teams .tm-replybox-inner:hover {
   border-color: #b5b5b5;
 }
