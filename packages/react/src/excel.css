@@ -1,0 +1,61 @@
+.sr-excel.msapp.excel { height: 100%; width: 100%; flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px 32px auto 30px minmax(0, 1fr) 30px 24px; overflow: hidden; background: #ffffff; color: #201f1e; font-family: 'Segoe UI', sans-serif; }
+.sr-excel .ms-titlebar { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; padding-left: 10px; color: #ffffff; }
+.sr-excel .excel-title { background: #107c41; }
+.sr-excel .ms-qat { display: flex; align-items: center; gap: 10px; }
+.sr-excel .ms-qat button { color: rgba(255,255,255,.9); background: transparent; border: 0; cursor: pointer; }
+.sr-excel .ms-autosave { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: rgba(255,255,255,.92); }
+.sr-excel .ms-autosave-track { position: relative; width: 30px; height: 14px; border-radius: 8px; background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+.sr-excel .ms-autosave-knob { position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: #ffffff; }
+.sr-excel .ms-doctitle { display: flex; flex-direction: column; align-items: center; line-height: 1.1; margin-left: 6px; }
+.sr-excel .ms-doctitle-name { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.sr-excel .ms-doctitle-sub { color: rgba(255,255,255,.72); font-size: 10.5px; }
+.sr-excel .ms-search { flex: 1; max-width: 500px; display: flex; align-items: center; gap: 8px; height: 26px; margin: 0 auto; padding: 0 10px; color: rgba(255,255,255,.85); background: rgba(255,255,255,.16); border-radius: 4px; font-size: 13px; }
+.sr-excel .ms-search span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-excel .ms-search-kbd { margin-left: auto; color: rgba(255,255,255,.6); font-size: 11px; }
+.sr-excel .ms-titlebar-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.sr-excel .ms-account { width: 26px; height: 26px; display: grid; place-items: center; color: #ffffff; background: rgba(255,255,255,.28); border-radius: 50%; font-size: 12px; font-weight: 600; }
+.sr-excel .ms-window-buttons { display: flex; align-self: stretch; align-items: center; color: rgba(255,255,255,.92); }
+.sr-excel .ms-window-buttons span { width: 34px; display: grid; place-items: center; font-size: 13px; }
+.sr-excel .ms-ribbon-tabs { display: flex; align-items: flex-end; gap: 1px; min-width: 0; overflow-x: auto; padding: 0 6px; color: #ffffff; font-size: 13px; }
+.sr-excel .ms-ribbon-tabs > span { padding: 7px 11px 8px; border-radius: 4px 4px 0 0; cursor: default; white-space: nowrap; }
+.sr-excel .ms-ribbon-tabs > span:not(.is-active):not(.ms-file-tab):hover { background: rgba(255,255,255,.14); }
+.sr-excel .ms-file-tab { color: #ffffff; background: rgba(0,0,0,.16); font-weight: 600; }
+.sr-excel .ms-ribbon-tabs .is-active { color: #201f1e; background: #f3f2f1; font-weight: 600; }
+.sr-excel .ms-tabs-right { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 0 8px 4px; color: #ffffff; font-size: 12px; }
+.sr-excel .ms-tabs-cmd { padding: 4px 8px; border-radius: 4px; }
+.sr-excel .ms-tabs-share { padding: 4px 12px; color: #201f1e; background: #ffffff; border-radius: 4px; font-weight: 600; }
+.sr-excel .ms-ribbon { display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; padding: 6px 4px; background: #f3f2f1; border-bottom: 1px solid #d2d0ce; }
+.sr-excel .ms-group { display: flex; flex-direction: column; justify-content: space-between; padding: 2px 10px; border-right: 1px solid #e1dfdd; }
+.sr-excel .ms-row { display: flex; align-items: center; gap: 2px; }
+.sr-excel .ms-col { display: flex; flex-direction: column; gap: 2px; justify-content: center; }
+.sr-excel .ms-group-name { padding-top: 4px; color: #797775; font-size: 11px; text-align: center; }
+.sr-excel .ms-btn-sm, .sr-excel .ms-btn-row, .sr-excel .ms-btn-lg { color: #323130; background: transparent; border: 0; border-radius: 4px; cursor: default; }
+.sr-excel .ms-btn-sm { width: 28px; height: 28px; display: grid; place-items: center; }
+.sr-excel .ms-btn-row { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 6px; font-size: 12px; }
+.sr-excel .ms-btn-lg { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 54px; padding: 4px 8px; font-size: 12px; }
+.sr-excel .ms-btn-sm:hover, .sr-excel .ms-btn-row:hover, .sr-excel .ms-btn-lg:hover { background: #eaeaea; }
+.sr-excel .ms-btn-lg svg { width: 24px; height: 24px; }
+.sr-excel .ms-btn-sm svg, .sr-excel .ms-btn-row svg { width: 20px; height: 20px; }
+.sr-excel .ms-font-row { gap: 6px; }
+.sr-excel .ms-fontbox, .sr-excel .ms-sizebox { height: 22px; display: flex; align-items: center; padding: 0 8px; background: #ffffff; border: 1px solid #d2d0ce; border-radius: 3px; font-size: 12px; }
+.sr-excel .ms-fontbox { min-width: 116px; }
+.sr-excel .ms-sizebox { width: 40px; }
+.sr-excel .ms-numbox { min-width: 92px; justify-content: space-between; }
+.sr-excel .ms-btn-txt { width: auto; min-width: 24px; padding: 0 6px; }
+.sr-excel .excel-formula { display: flex; align-items: center; gap: 0; background: #ffffff; border-bottom: 1px solid #d2d0ce; }
+.sr-excel .name-box { width: 120px; height: 30px; display: grid; place-items: center; border-right: 1px solid #d2d0ce; font-size: 12px; }
+.sr-excel .excel-formula .fx { padding: 0 12px; color: #107c41; font-style: italic; font-weight: 600; }
+.sr-excel .formula-value { flex: 1; min-width: 0; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 1px solid #d2d0ce; font-size: 13px; }
+.sr-excel .sr-excel-body { min-width: 0; min-height: 0; overflow: hidden; }
+.sr-excel .ms-status { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 0 14px; color: #ffffff; font-size: 12px; }
+.sr-excel .excel-status { background: #107c41; }
+.sr-excel .ms-status-right { margin-left: auto; }
+.sr-excel .excel-sheet-tabs { display: flex; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; padding: 0 10px; background: #f3f2f1; border-top: 1px solid #d2d0ce; }
+.sr-excel .excel-sheet-tabs button { height: 24px; padding: 0 16px; color: #444444; background: transparent; border: 0; border-right: 1px solid #e1dfdd; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.sr-excel .excel-sheet-tabs button.is-active { color: #107c41; background: #ffffff; border-top: 2px solid #107c41; font-weight: 600; }
+.sr-excel .excel-add { padding: 0 10px; color: #797775; }
+@media (max-width: 820px) {
+  .sr-excel .ms-search, .sr-excel .ms-autosave, .sr-excel .ms-window-buttons { display: none; }
+  .sr-excel .ms-tabs-right { display: none; }
+  .sr-excel .ms-ribbon-tabs { min-width: 0; scrollbar-width: none; }
+}
