@@ -1,0 +1,556 @@
+/* DingTalk (钉钉) desktop 7.x, light theme. */
+
+.sr-dingtalk {
+  --dt-blue: #007fff;
+  --dt-text: #171a1d;
+  --dt-2: #5f6772;
+  --dt-3: #9fa4aa;
+  --dt-line: #e9eaec;
+  --dt-fill: #f2f3f5;
+  --dt-hover: #f5f6f7;
+  --dt-sel: #eaf2ff;
+  --dt-red: #f53f3f;
+  --dt-own: #cce5ff;
+  --dt-font: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  height: 100%;
+  background: #fff;
+  color: var(--dt-text);
+  font-family: var(--dt-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================ Zone 1 — icon rail ============================ */
+.sr-dingtalk .dt-rail {
+  flex: 0 0 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f7f8fa;
+  border-right: 1px solid var(--dt-line);
+  padding: 14px 0 10px;
+}
+.sr-dingtalk .dt-rail-me {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--dt-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.sr-dingtalk .dt-rail-items {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 2px;
+}
+.sr-dingtalk .dt-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  padding: 7px 0 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--dt-2);
+  cursor: pointer;
+}
+.sr-dingtalk .dt-rail-item:hover {
+  color: var(--dt-text);
+}
+.sr-dingtalk .dt-rail-item.is-active {
+  color: var(--dt-blue);
+}
+.sr-dingtalk .dt-rail-ic {
+  position: relative;
+  display: inline-flex;
+}
+.sr-dingtalk .dt-rail-label {
+  font-size: 11px;
+  line-height: 1;
+}
+.sr-dingtalk .dt-rail-item.is-active .dt-rail-label {
+  font-weight: 500;
+}
+.sr-dingtalk .dt-rail-badge {
+  position: absolute;
+  top: -6px;
+  left: 13px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--dt-red);
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.sr-dingtalk .dt-rail-foot {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ========================= Zone 2 — conversation list ======================= */
+.sr-dingtalk .dt-list {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid var(--dt-line);
+}
+.sr-dingtalk .dt-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 10px;
+}
+.sr-dingtalk .dt-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--dt-fill);
+  color: var(--dt-3);
+  font-size: 13px;
+}
+.sr-dingtalk .dt-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--dt-fill);
+  color: var(--dt-2);
+  cursor: pointer;
+}
+.sr-dingtalk .dt-add:hover {
+  background: #e8e9eb;
+}
+.sr-dingtalk .dt-list-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd2 transparent;
+}
+.sr-dingtalk .dt-chat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sr-dingtalk .dt-chat:hover {
+  background: var(--dt-hover);
+}
+.sr-dingtalk .dt-chat.is-active {
+  background: var(--dt-sel);
+}
+.sr-dingtalk .dt-chat-av {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sr-dingtalk .dt-av-group {
+  background: linear-gradient(180deg, #2f9dff, #007fff);
+}
+.sr-dingtalk .dt-av-group2 {
+  border-radius: 8px;
+}
+.sr-dingtalk .dt-av-logo {
+  background: none !important;
+}
+.sr-dingtalk .dt-av-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  background: var(--dt-red);
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.sr-dingtalk .dt-chat-main {
+  flex: 1;
+  min-width: 0;
+}
+.sr-dingtalk .dt-chat-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sr-dingtalk .dt-chat-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--dt-text);
+}
+.sr-dingtalk .dt-chat-time {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--dt-3);
+}
+.sr-dingtalk .dt-chat-preview {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--dt-3);
+  overflow: hidden;
+}
+.sr-dingtalk .dt-chat-preview > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sr-dingtalk .dt-mute {
+  flex: 0 0 auto;
+  color: var(--dt-3);
+}
+
+/* tag pills — DingTalk's 官方 (orange) and 机器人 (gray) */
+.sr-dingtalk .dt-tag {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 400;
+}
+.sr-dingtalk .dt-tag-gov {
+  background: #fff1e6;
+  color: #ff7d26;
+}
+.sr-dingtalk .dt-tag-bot {
+  background: var(--dt-fill);
+  color: #8a9099;
+}
+
+/* ========================= Zone 3 — conversation ============================ */
+.sr-dingtalk .dt-convo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f5f6f7;
+}
+.sr-dingtalk .dt-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--dt-line);
+}
+.sr-dingtalk .dt-head-id {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.sr-dingtalk .dt-head-name {
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sr-dingtalk .dt-head-count {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: var(--dt-3);
+}
+.sr-dingtalk .dt-head-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--dt-2);
+}
+.sr-dingtalk .dt-head-ic {
+  display: inline-flex;
+  cursor: pointer;
+}
+.sr-dingtalk .dt-head-ic:hover {
+  color: var(--dt-text);
+}
+.sr-dingtalk .dt-head-ding {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--dt-2);
+  cursor: pointer;
+}
+.sr-dingtalk .dt-head-ding svg {
+  color: var(--dt-red);
+  fill: var(--dt-red);
+}
+
+/* message stream */
+.sr-dingtalk .dt-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 20px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd2 transparent;
+}
+.sr-dingtalk .dt-switch {
+  margin-bottom: 10px;
+}
+.sr-dingtalk .dt-date {
+  text-align: center;
+  margin: 2px 0 16px;
+  font-size: 12px;
+  color: var(--dt-3);
+}
+.sr-dingtalk .dt-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.sr-dingtalk .dt-msg-av {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #2f9dff, #007fff);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sr-dingtalk .dt-av-me {
+  background: var(--dt-blue);
+}
+.sr-dingtalk .dt-msg-col {
+  min-width: 0;
+  max-width: min(640px, 82%);
+}
+.sr-dingtalk .dt-msg-sender {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: var(--dt-2);
+}
+.sr-dingtalk .dt-msg-name {
+  font-weight: 400;
+}
+.sr-dingtalk .dt-msg-time {
+  color: var(--dt-3);
+}
+.sr-dingtalk .dt-bubble {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dt-text);
+}
+.sr-dingtalk .dt-msg-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.sr-dingtalk .dt-receipt {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--dt-3);
+}
+
+/* own reply — right aligned, DingTalk light-blue bubble */
+.sr-dingtalk .dt-msg-own {
+  justify-content: flex-end;
+}
+.sr-dingtalk .dt-msg-own .dt-msg-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.sr-dingtalk .dt-bubble-own {
+  background: var(--dt-own);
+}
+.sr-dingtalk .dt-receipt-own {
+  text-align: right;
+}
+
+/* markdown inside a bubble — compact chat scale, headings barely larger */
+.sr-dingtalk .dt-md.markdown-body {
+  color: var(--dt-text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.sr-dingtalk .dt-md.markdown-body h1,
+.sr-dingtalk .dt-md.markdown-body h2,
+.sr-dingtalk .dt-md.markdown-body h3,
+.sr-dingtalk .dt-md.markdown-body h4 {
+  margin: 1.1em 0 0.4em;
+  color: var(--dt-text);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.sr-dingtalk .dt-md.markdown-body > :first-child {
+  margin-top: 0;
+}
+.sr-dingtalk .dt-md.markdown-body > :last-child {
+  margin-bottom: 0;
+}
+.sr-dingtalk .dt-md.markdown-body h1 {
+  font-size: 16px;
+}
+.sr-dingtalk .dt-md.markdown-body h2 {
+  font-size: 15px;
+}
+.sr-dingtalk .dt-md.markdown-body h3,
+.sr-dingtalk .dt-md.markdown-body h4 {
+  font-size: 14px;
+}
+.sr-dingtalk .dt-md.markdown-body a {
+  color: var(--dt-blue);
+  text-decoration: none;
+}
+.sr-dingtalk .dt-md.markdown-body a:hover {
+  text-decoration: underline;
+}
+.sr-dingtalk .dt-md.markdown-body img {
+  margin: 10px auto;
+  border-radius: 6px;
+}
+.sr-dingtalk .dt-md.markdown-body blockquote {
+  padding: 4px 12px;
+  color: var(--dt-2);
+  background: var(--dt-hover);
+  border-left: 3px solid #c9cdd4;
+}
+.sr-dingtalk .dt-md.markdown-body code {
+  padding: 1px 5px;
+  background: rgba(23, 26, 29, 0.06);
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+.sr-dingtalk .dt-md.markdown-body pre {
+  padding: 12px 14px;
+  background: var(--dt-hover);
+  border: 1px solid var(--dt-line);
+  border-radius: 6px;
+}
+.sr-dingtalk .dt-md.markdown-body pre code {
+  padding: 0;
+  background: transparent;
+}
+.sr-dingtalk .dt-md.markdown-body th,
+.sr-dingtalk .dt-md.markdown-body td {
+  padding: 6px 9px;
+  border: 1px solid var(--dt-line);
+  font-size: 13px;
+}
+.sr-dingtalk .dt-md.markdown-body th {
+  background: var(--dt-hover);
+}
+
+/* composer */
+.sr-dingtalk .dt-composer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-top: 1px solid var(--dt-line);
+  padding: 8px 14px 10px;
+}
+.sr-dingtalk .dt-composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 2px 0 6px;
+  color: var(--dt-2);
+}
+.sr-dingtalk .dt-composer-tools svg {
+  cursor: pointer;
+}
+.sr-dingtalk .dt-composer-tools svg:hover {
+  color: var(--dt-text);
+}
+.sr-dingtalk .dt-composer-input {
+  height: 76px;
+}
+.sr-dingtalk .dt-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.sr-dingtalk .dt-enter-hint {
+  font-size: 11px;
+  color: var(--dt-3);
+}
+/* DingTalk's send button is the muted bordered one — not a blue pill */
+.sr-dingtalk .dt-send {
+  padding: 4px 18px;
+  border: 1px solid #dcdfe3;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  color: #495057;
+  cursor: pointer;
+}
+.sr-dingtalk .dt-send:hover {
+  background: var(--dt-hover);
+}
+
+@media (max-width: 760px) {
+  .sr-dingtalk .dt-rail,
+  .sr-dingtalk .dt-list {
+    display: none !important;
+  }
+}
