@@ -150,12 +150,19 @@
   color: #55595f;
 }
 
-/* 浅色标题栏上的窗口按钮：把 shared 的白色 hover 换成深色 */
+/* 浅色标题栏上的窗口按钮 */
 .sr-wps .win-buttons {
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
   margin-inline-start: 4px;
 }
 .sr-wps .win-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
   color: #4d5156;
+  cursor: default;
 }
 .sr-wps .win-btn:hover {
   background: rgba(0, 0, 0, 0.07);

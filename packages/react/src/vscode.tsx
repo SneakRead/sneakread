@@ -12,6 +12,9 @@ export type VscodeChromeLabels = {
 
 export type VscodeFrameProps = {
   fileName?: string
+  contentClassName?: string
+  showBreadcrumbs?: boolean
+  showPanel?: boolean
   logo?: ReactNode
   fileMenu?: ReactNode
   labels?: Partial<VscodeChromeLabels>
@@ -176,6 +179,9 @@ export function VscodeActivityBar({ controls }: { controls?: ReactNode }) {
 
 export function VscodeFrame({
   fileName,
+  contentClassName,
+  showBreadcrumbs = true,
+  showPanel = true,
   logo,
   fileMenu,
   labels: overrides,
@@ -188,17 +194,22 @@ export function VscodeFrame({
   children,
 }: VscodeFrameProps) {
   const labels = { ...DEFAULT_LABELS, ...overrides }
+  const editorClassName = [
+    'vsc-editor',
+    !showBreadcrumbs && 'vsc-editor-no-breadcrumbs',
+    !showPanel && 'vsc-editor-no-panel',
+  ].filter(Boolean).join(' ')
   return (
     <div className="sr-vscode vsc">
       <VscodeMenuBar fileMenu={fileMenu} logo={logo} labels={labels} />
       <div className="vsc-body">
         <VscodeActivityBar controls={controls} />
         <aside className="vsc-side">{sidebar ?? <div className="vsc-side-title">{labels.explorer}</div>}</aside>
-        <section className="vsc-editor">
+        <section className={editorClassName}>
           <div className="vsc-tabs">{tabs ?? <span className="vsc-tab is-active">{fileName ?? labels.fileName}</span>}</div>
-          <div className="vsc-breadcrumb">{breadcrumbs ?? <span>{fileName ?? labels.fileName}</span>}</div>
-          <div className="vsc-editor-scroll">{children}</div>
-          {panel ?? <div className="vsc-panel" />}
+          {showBreadcrumbs && <div className="vsc-breadcrumb">{breadcrumbs ?? <span>{fileName ?? labels.fileName}</span>}</div>}
+          <div className={['vsc-editor-scroll', contentClassName].filter(Boolean).join(' ')}>{children}</div>
+          {showPanel && (panel ?? <div className="vsc-panel" />)}
         </section>
       </div>
       <div className="vsc-status">{status ?? <span><VscodeIcon name="check" /> Ready</span>}</div>

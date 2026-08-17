@@ -14,6 +14,9 @@
   --dt-font: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB",
     "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   height: 100%;
   background: #fff;
   color: var(--dt-text);

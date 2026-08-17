@@ -386,9 +386,9 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
           <span>Markdown <Codicon name="check" size={13} /></span><span><Codicon name="bell" size={13} /></span>
         </>
       }
+      contentClassName={view === 'code' ? 'is-monaco' : undefined}
     >
-      <div className={view === 'code' ? 'vsc-editor-scroll is-monaco' : 'vsc-editor-scroll'}>
-            {view === 'code' ? (
+      {view === 'code' ? (
               <MonacoBoundary fallback={<CodeEditor text={eggBody ?? body} baseUrl={openEgg ? undefined : doc.sourceUrl} />}>
                 <MonacoCode text={eggBody ?? body} />
               </MonacoBoundary>
@@ -399,7 +399,6 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
                 <MarkdownContent markdown={eggBody ?? body} baseUrl={openEgg ? undefined : doc.sourceUrl} />
               </div>
             )}
-      </div>
     </VscodeFrame>
   )
 }

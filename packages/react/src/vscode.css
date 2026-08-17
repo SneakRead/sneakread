@@ -36,6 +36,9 @@
 .sr-vscode .vsc-file .dot, .sr-vscode .vsc-tab .dot { width: 8px; height: 8px; border-radius: 50%; background: #cccccc; }
 .sr-vscode .vsc-outline span { color: #bbbbbb; font-size: 12px; }
 .sr-vscode .vsc-editor { min-width: 0; min-height: 0; display: grid; grid-template-rows: 35px 22px minmax(0, 1fr) 190px; background: #1e1e1e; border-right: 1px solid #1b1b1b; }
+.sr-vscode .vsc-editor-no-breadcrumbs { grid-template-rows: 35px minmax(0, 1fr) 190px; }
+.sr-vscode .vsc-editor-no-panel { grid-template-rows: 35px 22px minmax(0, 1fr); }
+.sr-vscode .vsc-editor-no-breadcrumbs.vsc-editor-no-panel { grid-template-rows: 35px minmax(0, 1fr); }
 .sr-vscode .vsc-tabs { display: flex; align-items: stretch; min-width: 0; overflow: hidden; background: #252526; border-bottom: 1px solid #1b1b1b; }
 .sr-vscode .vsc-tab { display: flex; align-items: center; gap: 7px; padding: 0 12px; color: #969696; background: #2d2d2d; border: 0; border-right: 1px solid #252526; font-size: 13px; white-space: nowrap; }
 .sr-vscode .vsc-tab.is-active { color: #ffffff; background: #1e1e1e; border-top: 1px solid #007acc; }
@@ -67,5 +70,7 @@
   .sr-vscode .vsc-body { grid-template-columns: 48px minmax(0, 1fr); }
   .sr-vscode .vsc-side { display: none; }
   .sr-vscode .vsc-editor { grid-template-rows: 35px 22px minmax(0, 1fr) 0; }
+  .sr-vscode .vsc-editor-no-breadcrumbs { grid-template-rows: 35px minmax(0, 1fr) 0; }
+  .sr-vscode .vsc-editor-no-breadcrumbs.vsc-editor-no-panel { grid-template-rows: 35px minmax(0, 1fr); }
   .sr-vscode .vsc-panel { display: none; }
 }

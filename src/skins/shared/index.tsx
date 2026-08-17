@@ -1,23 +1,13 @@
-// Chrome + content primitives shared across skins: icon helpers, MarkdownContent,
-// the static code editor, Windows caption buttons, and the Microsoft-365 title
-// bar / ribbon frame. Imports only libs + logos — never the app shell — so there
-// are no cycles.
+// Icon helpers and content primitives shared across skins. This module never
+// owns a product chrome frame.
 import { Fragment, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { WordLogo, ExcelLogo } from '../../logos'
 import { safeHttpUrl } from '../../core/content'
-import { aliasInitial } from '../../core/alias'
 import { lang } from '../../i18n'
 import { skinLabel } from '../labels'
 import { useSkinControls } from '../controls'
-import {
-  ArrowRedo20Regular,
-  ArrowUndo20Regular,
-  Save20Regular,
-  Search20Regular,
-} from '@fluentui/react-icons'
 
 // ===== EXTRACTED BLOCKS APPENDED BELOW =====
 export function MSym({ name, className }: { name: string; className?: string }) {
@@ -256,120 +246,6 @@ export function CodeEditor({ text, baseUrl }: { text: string; baseUrl?: string }
           <code key={i} dangerouslySetInnerHTML={{ __html: highlightMarkdownLine(line, baseUrl) }} />
         ))}
       </pre>
-    </div>
-  )
-}
-
-export function WindowButtons() {
-  return (
-    <div className="win-buttons" aria-hidden="true">
-      <span className="win-btn">
-        <svg width="10" height="10" viewBox="0 0 10 10">
-          <line x1="0" y1="5" x2="10" y2="5" stroke="currentColor" strokeWidth="1" />
-        </svg>
-      </span>
-      <span className="win-btn">
-        <svg width="10" height="10" viewBox="0 0 10 10">
-          <rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="1" />
-        </svg>
-      </span>
-      <span className="win-btn win-close">
-        <svg width="10" height="10" viewBox="0 0 10 10">
-          <line x1="0.5" y1="0.5" x2="9.5" y2="9.5" stroke="currentColor" strokeWidth="1" />
-          <line x1="9.5" y1="0.5" x2="0.5" y2="9.5" stroke="currentColor" strokeWidth="1" />
-        </svg>
-      </span>
-    </div>
-  )
-}
-
-export const wordTabs = [
-  'File',
-  'Home',
-  'Insert',
-  'Draw',
-  'Design',
-  'Layout',
-  'References',
-  'Mailings',
-  'Review',
-  'View',
-  'Help',
-]
-
-export function MsTitleBar({ fileName, app, accent }: { fileName: string; app: string; accent: string }) {
-  const logo =
-    app === 'Word' ? <WordLogo size={18} /> : app === 'Excel' ? <ExcelLogo size={18} /> : null
-  return (
-    <div className="ms-titlebar" style={{ background: accent }}>
-      <div className="ms-qat">
-        {logo}
-        <span className="ms-autosave" title="AutoSave">
-          <span className="ms-autosave-track">
-            <span className="ms-autosave-knob" />
-          </span>
-          AutoSave
-        </span>
-        <button type="button" aria-label="Save">
-          <Save20Regular />
-        </button>
-        <button type="button" aria-label="Undo">
-          <ArrowUndo20Regular />
-        </button>
-        <button type="button" aria-label="Redo">
-          <ArrowRedo20Regular />
-        </button>
-      </div>
-      <div className="ms-doctitle">
-        <span className="ms-doctitle-name">{fileName}</span>
-        <span className="ms-doctitle-sub">Saved to OneDrive</span>
-      </div>
-      <div className="ms-search">
-        <Search20Regular />
-        <span>Search</span>
-        <span className="ms-search-kbd">Alt+Q</span>
-      </div>
-      <div className="ms-titlebar-right">
-        <span className="ms-account">{aliasInitial()}</span>
-        <WindowButtons />
-      </div>
-    </div>
-  )
-}
-
-// The Comments / Share cluster pinned to the right edge of the ribbon tab strip.
-export function MsRibbonRight() {
-  return (
-    <>
-      <span className="ms-tabs-cmd">Comments</span>
-      <span className="ms-tabs-share">Share ▾</span>
-    </>
-  )
-}
-
-export function MsRibbonTabs({
-  tabs,
-  active,
-  accent,
-  right,
-}: {
-  tabs: string[]
-  active: number
-  accent: string
-  right?: ReactNode
-}) {
-  return (
-    <div className="ms-ribbon-tabs" style={{ background: accent }}>
-      {tabs.map((tab, i) => (
-        <span
-          key={tab}
-          className={i === active ? 'is-active' : i === 0 ? 'ms-file-tab' : undefined}
-          data-appmenu={i === 0 ? 'file' : undefined}
-        >
-          {tab}
-        </span>
-      ))}
-      {right && <div className="ms-tabs-right">{right}</div>}
     </div>
   )
 }

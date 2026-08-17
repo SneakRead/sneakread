@@ -11,6 +11,9 @@
   --nt-hover: rgba(55, 53, 47, 0.06);
   --nt-blue: #2383e2;
   display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   height: 100%;
   background: #fff;
   color: var(--nt-text);
