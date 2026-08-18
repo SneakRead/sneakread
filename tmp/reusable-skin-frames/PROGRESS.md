@@ -114,3 +114,14 @@
 - Fresh Chrome candidate：`http://localhost:3000/zh/puzzle/ritual?office=slack`。真实渲染 PASS；唯一 `data-appmenu="file"` 位于 `.sl-chan-actions`，不在 `.sl-side-head`；`.sl-rail-foot/.sl-rail-new/.sl-rail-me` 数量均为 0；breakpoint indicator `display:none`；document 横向溢出 0；console error 0。右上办公工具菜单可打开并包含返回、首页、谜题切换、皮肤切换、退出办公模式和全屏动作。
 - Home 真实鼠标验收：从 Slack 左上 Home 导航到 `http://localhost:3000/zh?office=vscode`，随后返回 Slack 候选页。最终截图：`tmp/reusable-skin-frames/screenshots/slack-acceptance-right-menu-home.png`。
 - 状态：本轮 Slack 验收修正达到 `READY_FOR_ACCEPTANCE`；候选服务保留在 `3000`，仍不 push、不合并 `main`、不部署。
+
+## 办公引导箭头验收修正（2026-08-19）
+
+- 用户反馈：不同办公模式的引导 callout 箭头没有指向实际菜单，Slack 菜单迁到右上后最明显。根因是 callout 会被视口边缘夹住，但 `.office-coach-arrow` 始终固定在 callout 左侧 `18px`；移动端还用 `!important` 覆盖动态 callout 坐标。
+- 汤问 lane commit：`86bf1a1a3 fix(office): 让办公引导箭头对准实际菜单`；Terra 首轮指出移动端固定坐标覆盖、第二轮指出右边缘仍有 2.5px 近似偏差，逐项修复后最终 `PASS`。串行汇总为 integration commit `77cbe29ec fix(office): 让办公引导箭头对准实际菜单`。
+- 实现：callout 继续在 12px 视口边距内定位；箭头中心直接使用 `target center - callout left` 计算，不再做产生近似误差的二次 clamp；删除移动端覆盖动态 `left/top` 的规则。右边缘几何回归测试验证全局 arrow center 精确等于 target center。
+- 自动验证：focused Vitest `3/3` PASS、Biome PASS、`git diff --check` PASS。Terra 只读沙箱因临时目录权限不能复跑 Vitest，但静态复核与 Biome/diff-check 均通过并给出最终 `PASS`；父进程测试证据有效。
+- Chrome desktop：Word、WPS、VS Code、Excel、飞书、钉钉、Slack 七个实际皮肤逐一触发 per-skin coach；每项 `arrowCenter - targetCenter = 0`、横向溢出 0。Slack 右上 target center/arrow center 均为 `1892px`；Word 左上均为 `30px`；console error 0。
+- Chrome mobile：Slack 在 `390x844` 下 target center/arrow center 均为 `362px`，delta 0、横向溢出 0；临时 viewport 已恢复。
+- 截图：`tmp/reusable-skin-frames/screenshots/office-coach-slack-right-desktop.png`、`office-coach-slack-right-mobile.png`、`office-coach-word-left-desktop.png`。保留验收页：`http://coach.localhost:3000/zh/puzzle/ritual?office=slack`。
+- 状态：达到 `READY_FOR_ACCEPTANCE`；候选服务仅保留 `3000`，不 push、不合并 `main`、不部署。
