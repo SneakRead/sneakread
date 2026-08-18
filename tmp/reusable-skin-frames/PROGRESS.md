@@ -102,3 +102,15 @@
 - Rebase 后 fresh gates：`pnpm --filter @sneakread/react check`、`pnpm build`、`pnpm lint`（仅既有 warnings）、temp-cache `npm pack --dry-run`、`git diff --check main...HEAD` 全部通过。
 - Artifact audit：15 个 subpath 各有独立 JS/CSS/types；entry 仅保留 external React runtime 与实际 Fluent icon import；无 `src/`、reader、core、analytics、storage、`react-dom`、无关 skin 或第二份 React；VS Code package artifact 不含 Monaco 内容模型。
 - External host 与 Chrome evidence 在 history rewrite 前后的 identical tree 上有效；66 张截图均可读，其中 after-fix 30 张。当前无 active blocker，feature worktree clean。
+
+## Slack 用户验收修正（2026-08-18）
+
+- 用户反馈：将 Slack 办公工具放到 channel header 右上角三点位置，移除汤问宿主不需要的左下 rail footer，并让左上 Home 返回汤问首页且延续首页 office preference。
+- Package lane commit：`2eb04a0 feat(packages): expose Slack frame navigation and menu slots`；串行汇总为 integration commit `614e9ef feat(packages): expose Slack frame navigation and menu slots`。`SlackFrame` 新增 typed `fileMenuPlacement`、`onHome`、`railFooter` slots；默认 sidebar/default footer 行为保持兼容，channel 模式仍只有一个 `data-appmenu="file"` owner。
+- 汤问 lane commit：`31f57ebeb fix(office): 将 Slack 办公工具移至右上并让 Home 返回首页`；串行汇总为汤问 integration commit `0c472b6e8 fix(office): 将 Slack 办公工具移至右上并让 Home 返回首页`。Slack 使用 channel file-menu slot、隐藏默认 footer、Home 走 locale router 与 `getNavigationHref('/')`；飞书和钉钉保持各自 native header slot。
+- Review：第一轮 Terra `PASS`；Sol `BLOCK` 仅指出 declaration/runtime contract 与 Home test 断言不够精确。修复后最终 Terra `PASS`、Sol critical `PASS`，无 findings。
+- 自动验证：`pnpm --filter @sneakread/react check` PASS；package build/contract 覆盖精确 declarations、sidebar/channel、`railFooter` undefined/null、Home callback 与唯一菜单 owner。汤问 focused Vitest `28/28` PASS、Biome PASS、`git diff --check` PASS；本地 artifact 仅用于验证，未写入 package manifest 或 lockfile。
+- Chrome 首轮复测进一步定位左下白圆：不是 Slack rail footer，而是汤问非 production `TailwindIndicator` breakpoint 调试标记；办公模式样式覆盖其文字后表现为空白圆。汤问 lane commit `ba79fe679 fix(office): 隐藏办公模式的断点调试圆点` 经 Terra `PASS` 后，串行汇总为 integration commit `42eb5c09b fix(office): 隐藏办公模式的断点调试圆点`。非办公开发页面仍保留该指示器，所有 `data-office-skin` 页面隐藏。
+- Fresh Chrome candidate：`http://localhost:3000/zh/puzzle/ritual?office=slack`。真实渲染 PASS；唯一 `data-appmenu="file"` 位于 `.sl-chan-actions`，不在 `.sl-side-head`；`.sl-rail-foot/.sl-rail-new/.sl-rail-me` 数量均为 0；breakpoint indicator `display:none`；document 横向溢出 0；console error 0。右上办公工具菜单可打开并包含返回、首页、谜题切换、皮肤切换、退出办公模式和全屏动作。
+- Home 真实鼠标验收：从 Slack 左上 Home 导航到 `http://localhost:3000/zh?office=vscode`，随后返回 Slack 候选页。最终截图：`tmp/reusable-skin-frames/screenshots/slack-acceptance-right-menu-home.png`。
+- 状态：本轮 Slack 验收修正达到 `READY_FOR_ACCEPTANCE`；候选服务保留在 `3000`，仍不 push、不合并 `main`、不部署。
