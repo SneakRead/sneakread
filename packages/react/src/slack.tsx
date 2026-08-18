@@ -44,8 +44,11 @@ export type SlackFrameProps = {
   children: ReactNode
   composer?: ReactNode
   fileMenu?: ReactNode
+  fileMenuPlacement?: 'sidebar' | 'channel'
   logo?: ReactNode
   avatar?: { initial: string; background: string }
+  onHome?: () => void
+  railFooter?: ReactNode
   controls?: ReactNode
   labels?: Partial<SlackFrameLabels>
 }
@@ -82,14 +85,23 @@ function Icon({ icon: Component, size = 20 }: { icon: FluentIcon; size?: number 
   return <Component fontSize={size} />
 }
 
-function DefaultControls({ labels }: { labels: SlackFrameLabels }) {
+function DefaultControls({ labels, includeMenu = true }: { labels: SlackFrameLabels; includeMenu?: boolean }) {
   return (
     <>
       <span className="sl-chan-members"><Icon icon={Star20Regular} size={14} /></span>
       <button type="button" className="sl-huddle"><Icon icon={Headphones20Regular} size={15} /> {labels.huddle}</button>
       <span className="sl-chan-ic"><Icon icon={Video20Regular} size={16} /></span>
-      <span className="sl-chan-ic"><Icon icon={MoreHorizontal20Regular} size={16} /></span>
+      {includeMenu && <span className="sl-chan-ic"><Icon icon={MoreHorizontal20Regular} size={16} /></span>}
     </>
+  )
+}
+
+function DefaultRailFooter({ avatar, logo, labels }: Pick<SlackFrameProps, 'avatar' | 'logo'> & { labels: SlackFrameLabels }) {
+  return (
+    <div className="sl-rail-foot">
+      <button type="button" className="sl-rail-new" aria-label="New"><Icon icon={Add20Regular} size={20} /></button>
+      <span className="sl-rail-me" style={avatar ? { background: avatar.background } : undefined}>{logo ?? avatar?.initial ?? labels.accountInitial}<em className="sl-presence" /></span>
+    </div>
   )
 }
 
@@ -117,8 +129,9 @@ function DefaultComposer({ labels }: { labels: SlackFrameLabels }) {
   )
 }
 
-export function SlackFrame({ children, composer, fileMenu, logo, avatar, controls, labels: overrides }: SlackFrameProps) {
+export function SlackFrame({ children, composer, fileMenu, fileMenuPlacement = 'sidebar', logo, avatar, onHome, railFooter, controls, labels: overrides }: SlackFrameProps) {
   const labels = { ...DEFAULT_LABELS, ...overrides }
+  const channelFileMenu = fileMenuPlacement === 'channel'
   return (
     <div className="sr-slack slack">
       <div className="sl-topbar">
@@ -130,21 +143,18 @@ export function SlackFrame({ children, composer, fileMenu, logo, avatar, control
         <nav className="sl-rail">
           <div className="sl-rail-items">
             {RAIL.map(({ label, Icon: RailIcon }, index) => (
-              <button key={label} type="button" className={index === 0 ? 'sl-rail-btn is-active' : 'sl-rail-btn'}>
+              <button key={label} type="button" className={index === 0 ? 'sl-rail-btn is-active' : 'sl-rail-btn'} onClick={index === 0 ? onHome : undefined}>
                 <span className="sl-rail-ic"><RailIcon fontSize={20} /></span>
                 <span className="sl-rail-label">{label}</span>
               </button>
             ))}
           </div>
-          <div className="sl-rail-foot">
-            <button type="button" className="sl-rail-new" aria-label="New"><Icon icon={Add20Regular} size={20} /></button>
-            <span className="sl-rail-me" style={avatar ? { background: avatar.background } : undefined}>{logo ?? avatar?.initial ?? labels.accountInitial}<em className="sl-presence" /></span>
-          </div>
+          {railFooter === undefined ? <DefaultRailFooter avatar={avatar} logo={logo} labels={labels} /> : railFooter}
         </nav>
         <aside className="sl-side">
           <div className="sl-side-head">
-            <span className="sl-file-trigger" data-appmenu="file">
-              {fileMenu ?? <><b>{labels.workspace}</b><Icon icon={ChevronDown20Regular} size={16} /></>}
+            <span className="sl-file-trigger" data-appmenu={channelFileMenu ? undefined : 'file'}>
+              {channelFileMenu ? <><b>{labels.workspace}</b><Icon icon={ChevronDown20Regular} size={16} /></> : fileMenu ?? <><b>{labels.workspace}</b><Icon icon={ChevronDown20Regular} size={16} /></>}
             </span>
             <span className="sl-side-compose" aria-hidden="true"><Icon icon={Edit20Regular} size={16} /></span>
           </div>
@@ -160,7 +170,10 @@ export function SlackFrame({ children, composer, fileMenu, logo, avatar, control
         <main className="sl-main">
           <header className="sl-chan-head">
             <div className="sl-chan-title"><Icon icon={NumberSymbol20Regular} size={17} /><b>{labels.channel}</b><Icon icon={ChevronDown20Regular} size={15} /></div>
-            <div className="sl-chan-actions">{controls ?? <DefaultControls labels={labels} />}</div>
+            <div className="sl-chan-actions">
+              {controls ?? <DefaultControls labels={labels} includeMenu={!channelFileMenu} />}
+              {channelFileMenu && <span className="sl-chan-ic" data-appmenu="file">{fileMenu ?? <Icon icon={MoreHorizontal20Regular} size={16} />}</span>}
+            </div>
           </header>
           <div className="sl-stream">{children}</div>
           {composer ?? <DefaultComposer labels={labels} />}

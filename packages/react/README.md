@@ -34,6 +34,25 @@ React is a peer dependency. `fileMenu` is host-owned and renders in the real
 File control; when omitted, the control remains discoverable through
 `data-appmenu="file"` for host menu delegation.
 
+Slack hosts can wire the Home rail button without recreating its icon, hide the
+default rail footer with `railFooter={null}`, or move the File control to the
+channel header:
+
+```tsx
+<SlackFrame
+  onHome={() => setView('home')}
+  railFooter={null}
+  fileMenu={menu}
+  fileMenuPlacement="channel"
+>
+  {messages}
+</SlackFrame>
+```
+
+`fileMenuPlacement` defaults to `"sidebar"`; `railFooter={undefined}` keeps the
+default footer. The frame owns the single `data-appmenu="file"` marker in
+either placement.
+
 Do not import SneakRead app/core/reader code, `react-dom`, Monaco, or another
 skin. Do not add a generic `SkinFrame`; preserve each product's distinct
 frame and use its typed slots and labels.

@@ -332,6 +332,80 @@ function assertJavaScriptGraph(jsFiles, distFiles, skinNames) {
   for (const file of jsFiles) assert(reachableFromEntries.has(file), `unreachable stale JS artifact: ${file}`)
 }
 
+function visitReactTree(node, visit) {
+  if (node == null || typeof node === 'boolean' || typeof node === 'string' || typeof node === 'number') return
+  if (Array.isArray(node)) {
+    for (const child of node) visitReactTree(child, visit)
+    return
+  }
+  if (typeof node !== 'object' || !node.$$typeof || !node.props) return
+  if (typeof node.type === 'function') {
+    visitReactTree(node.type(node.props), visit)
+    return
+  }
+  if (typeof node.type === 'symbol') {
+    visitReactTree(node.props.children, visit)
+    return
+  }
+  visit(node)
+  visitReactTree(node.props.children, visit)
+}
+
+async function assertSlackRuntimeContract() {
+  const [{ createServer }, reactModule] = await Promise.all([import('vite'), import('react')])
+  const React = reactModule.default ?? reactModule
+  const server = await createServer({
+    root: packageDirectory,
+    server: { middlewareMode: true },
+    ssr: { noExternal: ['@fluentui/react-icons'] },
+    logLevel: 'error',
+  })
+  try {
+    const { SlackFrame } = await server.ssrLoadModule('/dist/slack.js')
+    const home = () => {}
+    const render = (props = {}) => {
+      const nodes = []
+      visitReactTree(SlackFrame({ children: React.createElement('p', null, 'contract'), ...props }), (node) => nodes.push(node))
+      return nodes
+    }
+    const ownerCount = (nodes) => nodes.filter((node) => node.props['data-appmenu'] === 'file')
+    const hasClass = (node, className) => node.props.className?.split(' ').includes(className)
+    const textContent = (node) => {
+      let text = ''
+      visitReactTree(node, (child) => {
+        if (typeof child.props.children === 'string') text += child.props.children
+      })
+      return text
+    }
+
+    const defaultNodes = render()
+    assert.equal(ownerCount(defaultNodes).length, 1, 'Slack default has one file owner')
+    assert(defaultNodes.some((node) => hasClass(node, 'sl-rail-foot')), 'Slack default renders rail footer')
+    assert(defaultNodes.some((node) => hasClass(node, 'sl-file-trigger') && node.props['data-appmenu'] === 'file'), 'Slack default uses sidebar file owner')
+
+    const sidebarNodes = render({ fileMenu: React.createElement('button', null, 'Menu'), fileMenuPlacement: 'sidebar' })
+    assert.equal(ownerCount(sidebarNodes).length, 1, 'Slack sidebar placement has one file owner')
+    assert(ownerCount(sidebarNodes)[0].props.className === 'sl-file-trigger', 'Slack sidebar placement owns file menu in sidebar')
+    assert(sidebarNodes.some((node) => node.type === 'button' && textContent(node) === 'Menu'), 'Slack sidebar file slot is rendered')
+
+    const channelNodes = render({ fileMenu: React.createElement('button', null, 'Menu'), fileMenuPlacement: 'channel' })
+    assert.equal(ownerCount(channelNodes).length, 1, 'Slack channel placement has one file owner')
+    assert(ownerCount(channelNodes)[0].props.className === 'sl-chan-ic', 'Slack channel placement owns file menu in channel header')
+    assert(channelNodes.some((node) => hasClass(node, 'sl-side-head') && textContent(node).includes('Project HQ')), 'Slack channel placement keeps workspace chrome')
+    assert(channelNodes.some((node) => node.type === 'button' && textContent(node) === 'Menu'), 'Slack channel file slot is rendered')
+
+    const undefinedFooterNodes = render({ railFooter: undefined })
+    assert(undefinedFooterNodes.some((node) => hasClass(node, 'sl-rail-foot')), 'Slack undefined railFooter keeps default')
+    const nullFooterNodes = render({ railFooter: null })
+    assert(!nullFooterNodes.some((node) => hasClass(node, 'sl-rail-foot')), 'Slack null railFooter hides default')
+
+    const homeNodes = render({ onHome: home })
+    assert(homeNodes.some((node) => hasClass(node, 'sl-rail-btn') && hasClass(node, 'is-active') && node.props.onClick === home), 'Slack Home forwards callback')
+  } finally {
+    await server.close()
+  }
+}
+
 async function assertPackContents(distFiles) {
   const result = await execFileAsync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
     cwd: packageDirectory,
@@ -394,10 +468,15 @@ assert.equal(pkg.exports['./word'].import, './dist/word.js')
 assert.equal(pkg.exports['./word'].types, './dist/word.d.ts')
 assert.deepEqual(pkg.exports['./word/style.css'], { types: './dist/style.d.ts', default: './dist/word.css' })
 assert.equal((await readFile(resolve(distDirectory, 'style.d.ts'), 'utf8')).trim(), 'export {}')
+const slackDeclaration = await readFile(resolve(distDirectory, 'slack.d.ts'), 'utf8')
+assert.match(slackDeclaration, /fileMenuPlacement\?: 'sidebar' \| 'channel';/)
+assert.match(slackDeclaration, /onHome\?: \(\) => void;/)
+assert.match(slackDeclaration, /railFooter\?: ReactNode;/)
 assertSourceImports(sourceFiles, sourceEntries)
 assertDeclarations(skinNames, declarationFiles, distFileSet)
 assertJavaScriptGraph(jsFiles, allDistFiles, skinNames)
 assertScopedCss(cssFiles, skinNames)
+await assertSlackRuntimeContract()
 await assertPackContents(allDistFiles)
 assert.match(license, /MIT License/)
 assert.match(license, /SneakRead/)
