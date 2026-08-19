@@ -134,3 +134,17 @@
 - 自动验证：focused Vitest `3/3` PASS、Biome PASS、`git diff --check` PASS；测试显式构造 `34px wrapper -> 24px button` 并验证箭头中心按 button 定位。Terra 只读沙箱无法创建 Vitest 临时目录，但静态复核、Biome 和 diff-check 通过并最终 `PASS`；父进程测试证据有效。
 - Chrome `350px` 复测飞书：owner `34x34`、button `24x24`；fresh reload 后 ring 从旧 `44x42` 收紧为 `34x32`，ring/button/arrow center 均为 `317px`，delta 0、横向溢出 0。截图：`tmp/reusable-skin-frames/screenshots/office-coach-feishu-real-trigger-mobile.png`。
 - 状态：达到 `READY_FOR_ACCEPTANCE`；候选服务仅保留 `3000`，不 push、不合并 `main`、不部署。
+
+## 聊天办公工具合并为公文包入口（2026-08-19）
+
+- 用户反馈：Slack、飞书、钉钉不再保留独立三点办公菜单；三个皮肤统一使用右上公文包，点击后直接打开完整调查工具面板。
+- 汤问 lane commit：`89facde7b fix(office): 将聊天办公工具合并为右上公文包入口`；串行汇总为汤问 integration commit `b0b562cbb fix(office): 将聊天办公工具合并为右上公文包入口`。
+- 实现：删除重复 `OfficeChatTools` 与 `chat.tools.label`/三点 trigger；Slack、飞书、钉钉的唯一 `fileMenu` slot 均消费既有 `InvestigationTools`，图标统一为 `BriefcaseBusiness`。Slack 继续使用 channel header，飞书/钉钉继续使用各自 native header。
+- 面板保留登录（非正式用户）、返回、首页、线索、答案、设置、返回列表、跳过、下一题、换肤、退出办公模式和全屏；所有 command 在执行前关闭受控 Popover，保持原 `DropdownMenuItem` 的关闭语义。
+- Review：Terra 首轮 `BLOCK` 指出完整动作测试不足；第二轮 `BLOCK` 定位 Popover command 未关闭；最终 closure review `PASS`，无 findings。
+- 自动验证：focused Vitest `29/29` PASS、两文件 Biome PASS、`git diff --check` PASS。本地 `@sneakread/react` artifact 仅用于验证，package manifest 与 lockfile未改动。
+- Chrome desktop `1440x1000`：Slack、飞书、钉钉均为唯一 `data-appmenu="file"`、唯一公文包 trigger、frame `1440/1440`、document overflow `0`。Slack trigger 位于 `.sl-chan-actions`，飞书位于 `.lk-convo-actions`，钉钉位于 `.dt-head-actions`；三者完整面板真实可见。Slack 设置 command 实际验证执行后面板关闭并打开设置 dialog。
+- Chrome mobile `390x844`：三者 frame 均为 `390/390`、唯一菜单与公文包、document overflow `0`；面板宽 `280px` 且四边均在 viewport 内。页面 console error `0`。
+- 截图：`office-tools-merged-{slack,feishu,dingtalk}-{desktop,mobile}.jpg`，均位于 `tmp/reusable-skin-frames/screenshots/`。
+- 用户验收入口：`http://localhost:3000/zh/puzzle/ritual?office=slack`；Chrome 已保留该页并打开调查工具面板。
+- 状态：达到 `READY_FOR_ACCEPTANCE`；候选服务仅保留 `3000`，不 push、不合并 `main`、不部署。
