@@ -1,0 +1,51 @@
+{
+  "name": "@sneakread/react",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Embeddable SneakRead application chrome for React hosts.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist", "LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./word": {
+      "types": "./dist/word.d.ts",
+      "import": "./dist/word.js"
+    },
+    "./word/style.css": {
+      "types": "./dist/style.d.ts",
+      "default": "./dist/word.css"
+    },
+    "./*/style.css": {
+      "types": "./dist/style.d.ts",
+      "default": "./dist/*.css"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node --input-type=module -e \"import { rm } from 'node:fs/promises'; await rm('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && vite build",
+    "check": "pnpm build && node contract.mjs",
+    "prepare": "pnpm build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@fluentui/react-icons": "^2.0.316"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

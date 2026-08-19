@@ -9,33 +9,10 @@ import {
   extractImages,
   safeHttpUrl,
 } from '../../core/content'
-import { MsTitleBar, MsRibbonTabs, MsRibbonRight, MarkdownContent, SkinSwitcher } from '../shared'
-import { ExcelLogo } from '../../logos'
+import { MarkdownContent, SkinSwitcher } from '../shared'
+import { ExcelFrame } from '@sneakread/react/excel'
+import '@sneakread/react/excel/style.css'
 import { lang } from '../../i18n'
-import {
-  ClipboardPaste24Regular,
-  Cut20Regular,
-  Copy20Regular,
-  TextBold20Regular,
-  TextItalic20Regular,
-  TextUnderline20Regular,
-  TextColor20Regular,
-  BorderAll20Regular,
-  PaintBucket20Regular,
-  TextAlignLeft20Regular,
-  TextAlignCenter20Regular,
-  TextAlignRight20Regular,
-  TextWrapOff20Regular,
-  TableCellsMerge20Regular,
-  Money20Regular,
-  TableInsertRow20Regular,
-  TableDeleteRow20Regular,
-  Table20Regular,
-  Autosum20Regular,
-  ArrowSortDownLines20Regular,
-  Search20Regular,
-} from '@fluentui/react-icons'
-
 // ===== BLOCK APPENDED BELOW =====
 type XlCell = { text: string; href?: string }
 const colLetter = (i: number) =>
@@ -153,139 +130,6 @@ function XlSheet({ rows }: { rows: XlCell[][] }) {
         ))}
       </tbody>
     </table>
-  )
-}
-
-const excelTabs = ['File', 'Home', 'Insert', 'Draw', 'Page Layout', 'Formulas', 'Data', 'Review', 'View', 'Automate', 'Help']
-
-// Real Excel Home ribbon with Fluent icon buttons (parity with the Word ribbon),
-// shared by the reader Excel skin and the panic budget.
-function ExcelHomeRibbon() {
-  return (
-    <div className="ms-ribbon excel-ribbon">
-      <div className="ms-group">
-        <div className="ms-row">
-          <button type="button" className="ms-btn-lg">
-            <ClipboardPaste24Regular />
-            <span>Paste</span>
-          </button>
-          <div className="ms-col">
-            <button type="button" className="ms-btn-row">
-              <Cut20Regular /> Cut
-            </button>
-            <button type="button" className="ms-btn-row">
-              <Copy20Regular /> Copy
-            </button>
-          </div>
-        </div>
-        <div className="ms-group-name">Clipboard</div>
-      </div>
-
-      <div className="ms-group">
-        <div className="ms-col">
-          <div className="ms-row ms-font-row">
-            <span className="ms-fontbox">Calibri</span>
-            <span className="ms-sizebox">11</span>
-          </div>
-          <div className="ms-row">
-            <button type="button" className="ms-btn-sm">
-              <TextBold20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <TextItalic20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <TextUnderline20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <BorderAll20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <PaintBucket20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <TextColor20Regular />
-            </button>
-          </div>
-        </div>
-        <div className="ms-group-name">Font</div>
-      </div>
-
-      <div className="ms-group">
-        <div className="ms-col">
-          <div className="ms-row">
-            <button type="button" className="ms-btn-sm">
-              <TextAlignLeft20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <TextAlignCenter20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm">
-              <TextAlignRight20Regular />
-            </button>
-          </div>
-          <div className="ms-row">
-            <button type="button" className="ms-btn-row">
-              <TextWrapOff20Regular /> Wrap
-            </button>
-            <button type="button" className="ms-btn-row">
-              <TableCellsMerge20Regular /> Merge
-            </button>
-          </div>
-        </div>
-        <div className="ms-group-name">Alignment</div>
-      </div>
-
-      <div className="ms-group">
-        <div className="ms-col">
-          <div className="ms-row ms-font-row">
-            <span className="ms-fontbox ms-numbox">General ▾</span>
-          </div>
-          <div className="ms-row">
-            <button type="button" className="ms-btn-sm">
-              <Money20Regular />
-            </button>
-            <button type="button" className="ms-btn-sm ms-btn-txt">
-              %
-            </button>
-            <button type="button" className="ms-btn-sm ms-btn-txt">
-              .00
-            </button>
-          </div>
-        </div>
-        <div className="ms-group-name">Number</div>
-      </div>
-
-      <div className="ms-group">
-        <div className="ms-row">
-          <button type="button" className="ms-btn-row">
-            <TableInsertRow20Regular /> Insert
-          </button>
-          <button type="button" className="ms-btn-row">
-            <TableDeleteRow20Regular /> Delete
-          </button>
-          <button type="button" className="ms-btn-row">
-            <Table20Regular /> Format
-          </button>
-        </div>
-        <div className="ms-group-name">Cells</div>
-      </div>
-
-      <div className="ms-group">
-        <div className="ms-row">
-          <button type="button" className="ms-btn-row">
-            <Autosum20Regular /> AutoSum
-          </button>
-          <button type="button" className="ms-btn-row">
-            <ArrowSortDownLines20Regular /> Sort
-          </button>
-          <button type="button" className="ms-btn-row">
-            <Search20Regular /> Find
-          </button>
-        </div>
-        <div className="ms-group-name">Editing</div>
-      </div>
-    </div>
   )
 }
 
@@ -743,15 +587,12 @@ export function ExcelBudgetSkin({ doc }: { doc: DocumentRecord }) {
   const letters = Array.from({ length: cols }, (_, i) => colLetter(i))
 
   return (
-    <div className="msapp excel">
-      <MsTitleBar fileName={doc.fileName} app="Excel" accent="#107c41" />
-      <MsRibbonTabs tabs={excelTabs} active={1} accent="#107c41" right={<MsRibbonRight />} />
-      <ExcelHomeRibbon />
-      <div className="excel-formula">
-        <span className="name-box">{nameRef}</span>
-        <span className="fx">fx</span>
-        <span className="formula-value">{formulaText}</span>
-      </div>
+    <ExcelFrame
+      fileName={doc.fileName}
+      formulaBar={<><span className="name-box">{nameRef}</span><span className="fx">fx</span><span className="formula-value">{formulaText}</span></>}
+      sheetTabs={<>{sheets.map((s, i) => <button key={s.name} type="button" className={i === active ? 'is-active' : undefined} onClick={() => { setActive(i); setSel({ r: 2, c: 0 }) }}>{s.name}</button>)}<span className="excel-add">＋</span></>}
+      statusBar={<><span>Ready</span><span>Sum={' '}{selCell?.v !== undefined ? Math.round(selCell.v).toLocaleString('en-US') : '0'}</span><span className="ms-status-right">Average · Count: {grid.reduce((n, row) => n + row.filter((c) => c.v !== undefined).length, 0)}</span><span>100%</span></>}
+    >
       <div className="excel-body excel-body-budget">
         <div className="excel-grid-host">
           <table className="xl-grid xl-grid-budget">
@@ -814,34 +655,7 @@ export function ExcelBudgetSkin({ doc }: { doc: DocumentRecord }) {
           )}
         </div>
       </div>
-      <div className="excel-sheet-tabs">
-        {sheets.map((s, i) => (
-          <button
-            key={s.name}
-            type="button"
-            className={i === active ? 'is-active' : undefined}
-            onClick={() => {
-              setActive(i)
-              setSel({ r: 2, c: 0 })
-            }}
-          >
-            {s.name}
-          </button>
-        ))}
-        <span className="excel-add">＋</span>
-      </div>
-      <div className="ms-status excel-status">
-        <span>Ready</span>
-        <span>
-          Sum={' '}
-          {selCell?.v !== undefined ? Math.round(selCell.v).toLocaleString('en-US') : '0'}
-        </span>
-        <span className="ms-status-right">
-          Average · Count: {grid.reduce((n, row) => n + row.filter((c) => c.v !== undefined).length, 0)}
-        </span>
-        <span>100%</span>
-      </div>
-    </div>
+    </ExcelFrame>
   )
 }
 
@@ -851,15 +665,12 @@ export function ExcelSkin({ doc }: { doc: DocumentRecord }) {
   const site = getSiteLabel(doc.sourceUrl)
   const rows = sheets[active].rows
   return (
-    <div className="msapp excel">
-      <MsTitleBar fileName={doc.fileName} app="Excel" accent="#107c41" />
-      <MsRibbonTabs tabs={excelTabs} active={1} accent="#107c41" right={<MsRibbonRight />} />
-      <ExcelHomeRibbon />
-      <div className="excel-formula">
-        <span className="name-box">A1</span>
-        <span className="fx">fx</span>
-        <span className="formula-value">={`SOURCE("${site}")`}</span>
-      </div>
+    <ExcelFrame
+      fileName={doc.fileName}
+      formulaBar={<><span className="name-box">A1</span><span className="fx">fx</span><span className="formula-value">{`=SOURCE("${site}")`}</span></>}
+      sheetTabs={<>{sheets.map((s, i) => <button key={s.name} type="button" className={i === active ? 'is-active' : undefined} onClick={() => setActive(i)}>{s.name}</button>)}<span className="excel-add">＋</span></>}
+      statusBar={<><span>Ready</span><span className="ms-status-right">Count: {Math.max(0, rows.length - 1)}</span><span>100%</span></>}
+    >
       <div className="excel-body">
         <div className="excel-grid-host">
           <XlSheet rows={rows} />
@@ -867,30 +678,12 @@ export function ExcelSkin({ doc }: { doc: DocumentRecord }) {
         <aside className="excel-read markdown-body">
           <SkinSwitcher className="excel-switch" />
           <div className="excel-read-head">
-            <ExcelLogo size={16} /> {site}
+            {site}
           </div>
           <MarkdownContent markdown={articleBody(doc)} baseUrl={doc.sourceUrl} />
         </aside>
       </div>
-      <div className="excel-sheet-tabs">
-        {sheets.map((s, i) => (
-          <button
-            key={s.name}
-            type="button"
-            className={i === active ? 'is-active' : undefined}
-            onClick={() => setActive(i)}
-          >
-            {s.name}
-          </button>
-        ))}
-        <span className="excel-add">＋</span>
-      </div>
-      <div className="ms-status excel-status">
-        <span>Ready</span>
-        <span className="ms-status-right">Count: {Math.max(0, rows.length - 1)}</span>
-        <span>100%</span>
-      </div>
-    </div>
+    </ExcelFrame>
   )
 }
 

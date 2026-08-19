@@ -1,0 +1,348 @@
+/* ================================================================== *
+ * Feishu / Lark Docs — flat white doc editor with a left outline rail
+ * ================================================================== */
+.sr-lark-docs {
+  --fs-blue: #3370ff;
+  --fs-blue-dark: #245bdb;
+  --fs-text: #1f2329;
+  --fs-2: #646a73;
+  --fs-3: #8f959e;
+  --fs-line: #dee0e3;
+  --fs-hover: rgba(31, 35, 41, 0.06);
+  --fs-fill: #f5f6f7;
+  --fs-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+  -webkit-font-smoothing: antialiased;
+}
+.sr-lark-docs .ld-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--fs-line);
+  flex: 0 0 auto;
+}
+.sr-lark-docs .ld-top-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.sr-lark-docs .ld-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fs-2);
+  cursor: pointer;
+}
+.sr-lark-docs .ld-ic:hover {
+  background: var(--fs-hover);
+}
+.sr-lark-docs .ld-title-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin-left: 4px;
+}
+.sr-lark-docs .ld-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+}
+.sr-lark-docs .ld-crumb {
+  color: var(--fs-2);
+  white-space: nowrap;
+}
+.sr-lark-docs .ld-crumb-cur {
+  color: var(--fs-text);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+.sr-lark-docs .ld-crumb-sep {
+  color: var(--fs-3);
+  flex: 0 0 auto;
+}
+.sr-lark-docs .ld-badge {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--fs-fill);
+  color: var(--fs-3);
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+.sr-lark-docs .ld-pin {
+  display: inline-flex;
+  margin-left: 2px;
+  color: var(--fs-3);
+}
+.sr-lark-docs .ld-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--fs-3);
+}
+.sr-lark-docs .ld-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fs-blue);
+  cursor: pointer;
+}
+.sr-lark-docs .ld-top-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.sr-lark-docs .ld-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--fs-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sr-lark-docs .ld-share:hover {
+  background: var(--fs-blue-dark);
+}
+.sr-lark-docs .ld-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--fs-line);
+}
+.sr-lark-docs .ld-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #6e5be6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sr-lark-docs .ld-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.sr-lark-docs .ld-outline {
+  flex: 0 0 232px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px 12px;
+  overflow-y: auto;
+}
+.sr-lark-docs .ld-outline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+.sr-lark-docs .ld-outline-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fs-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sr-lark-docs .ld-outline-collapse {
+  color: var(--fs-3);
+  flex: 0 0 auto;
+}
+.sr-lark-docs .ld-outline-item {
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--fs-2);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sr-lark-docs .ld-outline-item:hover {
+  background: var(--fs-hover);
+}
+.sr-lark-docs .ld-outline-item.is-active {
+  color: var(--fs-blue);
+  background: rgba(51, 112, 255, 0.08);
+}
+.sr-lark-docs .ld-outline-item[data-level="2"] {
+  padding-left: 20px;
+}
+.sr-lark-docs .ld-outline-item[data-level="3"] {
+  padding-left: 34px;
+  font-size: 12.5px;
+}
+.sr-lark-docs .ld-outline-item[data-level="4"] {
+  padding-left: 48px;
+  font-size: 12.5px;
+}
+
+.sr-lark-docs .ld-canvas {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  background: #fff;
+}
+.sr-lark-docs .ld-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 60px 40vh;
+}
+.sr-lark-docs .ld-switch {
+  margin-bottom: 22px;
+}
+.sr-lark-docs .ld-doc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sr-lark-docs .ld-doc-ic {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+.sr-lark-docs .ld-doc-title {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fs-text);
+}
+.sr-lark-docs .ld-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 5px 12px;
+  border: 1px solid var(--fs-line);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  color: var(--fs-2);
+  cursor: pointer;
+}
+.sr-lark-docs .ld-ai-spark {
+  color: #7f5bf0;
+}
+.sr-lark-docs .ld-ai-trial {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #efe8fd;
+  color: #7f5bf0;
+  font-size: 11px;
+}
+.sr-lark-docs .ld-page.markdown-body {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fs-text);
+}
+.sr-lark-docs .ld-page.markdown-body h1,
+.sr-lark-docs .ld-page.markdown-body h2,
+.sr-lark-docs .ld-page.markdown-body h3,
+.sr-lark-docs .ld-page.markdown-body h4 {
+  color: var(--fs-text);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.5em 0 0.5em;
+}
+.sr-lark-docs .ld-page.markdown-body h1 {
+  font-size: 26px;
+}
+.sr-lark-docs .ld-page.markdown-body h2 {
+  font-size: 22px;
+}
+.sr-lark-docs .ld-page.markdown-body h3 {
+  font-size: 18px;
+}
+.sr-lark-docs .ld-page.markdown-body a {
+  color: var(--fs-blue);
+  text-decoration: none;
+}
+.sr-lark-docs .ld-page.markdown-body a:hover {
+  text-decoration: underline;
+}
+.sr-lark-docs .ld-page.markdown-body blockquote {
+  padding: 6px 14px;
+  color: var(--fs-2);
+  background: #f7f8fa;
+  border-left: 3px solid var(--fs-line);
+}
+.sr-lark-docs .ld-page.markdown-body code {
+  padding: 2px 5px;
+  background: var(--fs-fill);
+  color: var(--fs-text);
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+.sr-lark-docs .ld-page.markdown-body pre {
+  padding: 14px 16px;
+  background: var(--fs-fill);
+  border-radius: 6px;
+}
+.sr-lark-docs .ld-page.markdown-body pre code {
+  padding: 0;
+  background: none;
+}
+.sr-lark-docs .ld-page.markdown-body th,
+.sr-lark-docs .ld-page.markdown-body td {
+  border: 1px solid var(--fs-line);
+  padding: 8px 12px;
+}
+.sr-lark-docs .ld-page.markdown-body th {
+  background: var(--fs-fill);
+  font-weight: 600;
+}
+
+/* ================================================================== *
+ * Slack — channel / message view (aubergine chrome, article as a
+ * grouped thread of bot messages; headings stay chat-sized)
+ * ================================================================== */
+
+.sr-lark-docs .ld-watermark { position: absolute; inset: 56px 0 0; z-index: 0; pointer-events: none; background-repeat: repeat; }
+.sr-lark-docs .ld-topbar, .sr-lark-docs .ld-body { position: relative; z-index: 1; }
+.sr-lark-docs .sr-lark-docs-icon { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .sr-lark-docs .ld-title-block { min-width: 0; }
+  .sr-lark-docs .ld-crumb:not(.ld-crumb-cur), .sr-lark-docs .ld-meta-edited, .sr-lark-docs .ld-share, .sr-lark-docs .ld-sep { display: none; }
+  .sr-lark-docs .ld-page { padding: 22px 22px 35vh; }
+}

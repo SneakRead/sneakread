@@ -52,13 +52,13 @@ import {
   cleanReaderMarkdown,
   summarizeMarkdown,
 } from './core/content'
-import { getAlias, setAlias } from './core/alias'
+import { aliasInitial, getAlias, setAlias } from './core/alias'
 import { initAnalytics, track, trackPageView, bucket } from './core/analytics'
-import {
-  WordFrame,
-} from './skins/shared'
+import { WordFrame } from '@sneakread/react/word'
+import '@sneakread/react/word/style.css'
+import { VscodeFrame } from '@sneakread/react/vscode'
+import '@sneakread/react/vscode/style.css'
 import { ExcelBudgetSkin } from './skins/excel'
-import { VscMenuBar, ActivityBar } from './skins/vscode'
 import { getSkin, skins, skinById, SkinBrandLogo } from './skins'
 import { SkinControlsProvider } from './skins/controls'
 import { skinLabel, skinAppName } from './skins/labels'
@@ -2361,9 +2361,11 @@ function WordWelcome(props: HomeProps) {
   return (
     <WordFrame
       fileName={`${tr(props.lang, 'brand')} — Getting Started.docx`}
-      statusWords={approxWelcomeWords(props.lang)}
+      wordCount={approxWelcomeWords(props.lang)}
+      locale={props.lang}
+      accountInitial={aliasInitial()}
     >
-      <article className="paper welcome-paper markdown-body">
+      <article className="welcome-paper markdown-body">
         <HomeContent {...props} />
       </article>
     </WordFrame>
@@ -2410,11 +2412,11 @@ export function VscodeWelcome({
   homeSkin,
 }: HomeProps) {
   return (
-    <div className="vsc">
-      <VscMenuBar />
-      <div className="vsc-body">
-        <ActivityBar />
-        <aside className="vsc-side">
+    <VscodeFrame
+      showBreadcrumbs={false}
+      showPanel={false}
+      sidebar={
+        <>
           <div className="vsc-side-title">
             EXPLORER
             <span>⋯</span>
@@ -2446,40 +2448,38 @@ export function VscodeWelcome({
               </button>
             ))}
           </div>
-        </aside>
-
-        <section className="vsc-editor vsc-editor-welcome">
-          <div className="vsc-tabs">
-            <span className="vsc-tab is-active">
-              <FileText size={13} aria-hidden="true" />
-              Welcome
-            </span>
-          </div>
-          <div className="vsc-editor-scroll">
-            <HomeContent
-              lang={pageLang}
-              onOpen={onOpen}
-              records={records}
-              onOpenRecord={onOpenRecord}
-              status={status}
-              error={error}
-              showLangs={showLangs}
-              inApp={inApp}
-              onPickSkin={onPickSkin}
-              homeSkin={homeSkin}
-            />
-          </div>
-        </section>
-      </div>
-      <div className="vsc-status">
-        <span className="vsc-status-accent">
-          <GitBranch size={12} aria-hidden="true" /> main
+        </>
+      }
+      tabs={
+        <span className="vsc-tab is-active">
+          <FileText size={13} aria-hidden="true" />
+          Welcome
         </span>
-        <span className="vsc-status-right">Ln 1, Col 1</span>
-        <span>UTF-8</span>
-        <span>Welcome</span>
-      </div>
-    </div>
+      }
+      status={
+        <>
+          <span className="vsc-status-accent">
+            <GitBranch size={12} aria-hidden="true" /> main
+          </span>
+          <span className="vsc-status-right">Ln 1, Col 1</span>
+          <span>UTF-8</span>
+          <span>Welcome</span>
+        </>
+      }
+    >
+      <HomeContent
+        lang={pageLang}
+        onOpen={onOpen}
+        records={records}
+        onOpenRecord={onOpenRecord}
+        status={status}
+        error={error}
+        showLangs={showLangs}
+        inApp={inApp}
+        onPickSkin={onPickSkin}
+        homeSkin={homeSkin}
+      />
+    </VscodeFrame>
   )
 }
 

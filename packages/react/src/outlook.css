@@ -1,0 +1,591 @@
+.sr-outlook {
+  --ol-accent: #0f6cbd;
+  --fluent-text: #242424;
+  --fluent-text-2: #605e5c;
+  --fluent-fill-subtle: #f3f2f1;
+  --fluent-stroke: #e1dfdd;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 48px 34px 44px minmax(0, 1fr);
+  background: #faf9f8;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #242424;
+}
+
+/* App bar (new Outlook light header) */
+.sr-outlook .ol-appbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px 0 4px;
+  background: #ffffff;
+  border-bottom: 1px solid #e1dfdd;
+}
+
+.sr-outlook .ol-waffle,
+.sr-outlook .ol-appbar-right button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #444;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-waffle:hover,
+.sr-outlook .ol-appbar-right button:hover {
+  background: #f3f2f1;
+}
+
+.sr-outlook .ol-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--fluent-text);
+}
+
+.sr-outlook .ol-wordmark b {
+  font-weight: 600;
+}
+
+.sr-outlook .ol-logo {
+  flex: none;
+}
+
+.sr-outlook .ol-search {
+  flex: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  color: #605e5c;
+  background: #f3f2f1;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.sr-outlook .ol-appbar-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sr-outlook .ol-me {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: #742774;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sr-outlook .ol-appbar .win-buttons {
+  color: #616161;
+}
+
+.sr-outlook .ol-win-buttons {
+  display: flex;
+  align-self: stretch;
+  margin-left: 4px;
+}
+
+.sr-outlook .ol-win-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  color: #616161;
+}
+
+.sr-outlook .ol-win-button:hover {
+  background: #e5e5e5;
+}
+
+.sr-outlook .ol-win-close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.sr-outlook .ol-appbar-ic {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #444;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-appbar-ic:hover {
+  background: var(--fluent-fill-subtle);
+}
+
+/* Home / View / Help tab strip (new Outlook) */
+.sr-outlook .ol-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--fluent-stroke);
+}
+
+.sr-outlook .ol-tabs span {
+  padding: 8px 12px 7px;
+  color: var(--fluent-text-2);
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+  cursor: default;
+}
+
+.sr-outlook .ol-tabs span.is-active {
+  color: var(--ol-accent);
+  border-bottom-color: var(--ol-accent);
+  font-weight: 600;
+}
+
+/* Command ribbon (Home) */
+.sr-outlook .ol-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--fluent-stroke);
+  overflow: hidden;
+}
+
+.sr-outlook .ol-rib-sep {
+  width: 1px;
+  height: 24px;
+  margin: 0 6px;
+  background: #e1dfdd;
+}
+
+.sr-outlook .ol-rib-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  border-right: 1px solid #edebe9;
+}
+
+.sr-outlook .ol-rib-group:last-child {
+  border-right: 0;
+}
+
+.sr-outlook .ol-cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  color: #242424;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.sr-outlook .ol-cmd svg {
+  color: var(--fluent-text-2);
+}
+
+.sr-outlook .ol-cmd:hover {
+  background: var(--fluent-fill-subtle);
+}
+
+.sr-outlook .ol-cmd-accent {
+  background: var(--ol-accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.sr-outlook .ol-cmd-accent svg {
+  color: #fff;
+}
+
+.sr-outlook .ol-cmd-accent svg {
+  color: #fff;
+}
+
+.sr-outlook .ol-cmd-accent:hover {
+  background: #0c5aa0;
+}
+
+.sr-outlook .ol-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 48px 216px 340px minmax(320px, 1fr);
+  background: #ffffff;
+}
+
+/* Far-left app rail (Mail / Calendar / People / To Do) */
+.sr-outlook .ol-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+  background: #f5f4f3;
+  border-right: 1px solid #e1dfdd;
+}
+
+.sr-outlook .ol-rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #444;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-rail-btn:hover {
+  background: #ebe9e7;
+}
+
+.sr-outlook .ol-rail-btn.is-active {
+  color: #0f6cbd;
+  background: #eaf1fb;
+}
+
+.sr-outlook .ol-rail-btn.is-active::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 2px;
+  background: #0f6cbd;
+}
+
+.sr-outlook .ol-folders {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 8px;
+  background: #faf9f8;
+  border-right: 1px solid #edebe9;
+  overflow: auto;
+}
+
+.sr-outlook .ol-fav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 8px;
+  color: #605e5c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sr-outlook .ol-fav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sr-outlook .ol-folder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  color: #242424;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-folder svg {
+  color: #605e5c;
+  flex: 0 0 auto;
+}
+
+.sr-outlook .ol-folder:hover {
+  background: #f3f2f1;
+}
+
+.sr-outlook .ol-folder em {
+  margin-left: auto;
+  color: #605e5c;
+  font-style: normal;
+  font-size: 12px;
+}
+
+.sr-outlook .ol-folder.is-active {
+  background: #eaf1fb;
+  color: #0f4b8f;
+  font-weight: 600;
+}
+
+.sr-outlook .ol-folder.is-active svg {
+  color: #0f6cbd;
+}
+
+.sr-outlook .ol-list {
+  min-width: 0;
+  overflow: auto;
+  border-right: 1px solid #edebe9;
+  background: #fff;
+}
+
+.sr-outlook .ol-pivot {
+  display: flex;
+  gap: 18px;
+  padding: 10px 16px 0;
+  border-bottom: 1px solid #edebe9;
+}
+
+.sr-outlook .ol-pivot button {
+  padding: 6px 2px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #605e5c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-pivot button.is-active {
+  color: #0f6cbd;
+  border-bottom-color: #0f6cbd;
+}
+
+.sr-outlook .ol-msg {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px 10px 16px;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-msg + .ol-msg {
+  border-top: 1px solid #f3f2f1;
+}
+
+.sr-outlook .ol-avatar {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sr-outlook .ol-msg-main {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.sr-outlook .ol-msg:hover {
+  background: #f3f2f1;
+}
+
+.sr-outlook .ol-msg.is-active {
+  background: #eaf1fb;
+  border-left-color: #0f6cbd;
+}
+
+.sr-outlook .ol-unread-dot {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #0f6cbd;
+}
+
+.sr-outlook .ol-msg-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sr-outlook .ol-msg-top strong {
+  font-size: 14px;
+  color: #201f1e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-outlook .ol-msg.is-unread .ol-msg-top strong,
+.sr-outlook .ol-msg.is-unread .ol-msg-subject {
+  color: #0f6cbd;
+  font-weight: 700;
+}
+
+.sr-outlook .ol-msg-top small {
+  flex: 0 0 auto;
+  color: #605e5c;
+  font-size: 12px;
+}
+
+.sr-outlook .ol-msg-subject {
+  font-size: 13px;
+  color: #201f1e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-outlook .ol-msg-preview {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #605e5c;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-outlook .ol-reading {
+  min-width: 0;
+  overflow: auto;
+  padding: 24px 40px 48px;
+  background: #ffffff;
+}
+
+.sr-outlook .ol-reading-head {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.sr-outlook .ol-reading-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sr-outlook .ol-reading-bar h1 {
+  margin: 0;
+  flex: 1;
+  font-size: 22px;
+  color: #201f1e;
+}
+
+.sr-outlook .ol-reading-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 4px;
+}
+
+.sr-outlook .ol-reading-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #0f6cbd;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sr-outlook .ol-reading-actions button:hover {
+  background: #eff6fc;
+}
+
+.sr-outlook .ol-reading-head h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  color: #201f1e;
+}
+
+.sr-outlook .ol-from {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sr-outlook .ol-from-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #0f6cbd;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sr-outlook .ol-from div {
+  display: grid;
+  gap: 2px;
+}
+
+.sr-outlook .ol-from strong {
+  font-size: 14px;
+  color: #201f1e;
+}
+
+.sr-outlook .ol-from span {
+  color: #605e5c;
+  font-size: 13px;
+}
+
+.sr-outlook .ol-from small {
+  margin-left: auto;
+  color: #605e5c;
+  font-size: 12px;
+}
+
+.sr-outlook .ol-attach {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: #605e5c;
+  font-size: 12px;
+}
+@media (max-width: 1180px) {
+  .sr-outlook .ol-body {
+    grid-template-columns: 48px 200px minmax(0, 1fr);
+  }
+  .sr-outlook .ol-list {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .sr-outlook .ol-body {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .sr-outlook .ol-folders {
+    display: none;

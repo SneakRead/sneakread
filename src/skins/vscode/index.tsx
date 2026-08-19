@@ -4,9 +4,12 @@ import type { DocumentRecord } from '../../core/types'
 import type { SkinDefinition } from '../types'
 import { articleBody, getSiteLabel } from '../../core/content'
 import { Codicon, MarkdownContent, CodeEditor, SkinSwitcher } from '../shared'
-import { VscodeLogo } from '../../logos'
 import { lang } from '../../i18n'
 import { ChevronDown, ChevronRight } from 'lucide-react'
+import { VscodeFrame } from '@sneakread/react/vscode'
+import '@sneakread/react/vscode/style.css'
+
+export { VscodeMenuBar as VscMenuBar, VscodeActivityBar as ActivityBar } from '@sneakread/react/vscode'
 
 // Monaco (the real VS Code editor) is lazy-loaded so its ~1MB only downloads
 // when the VS Code skin actually shows a document; the static CodeEditor is the
@@ -25,57 +28,6 @@ class MonacoBoundary extends Component<
     if (this.state.failed) return this.props.fallback
     return <Suspense fallback={this.props.fallback}>{this.props.children}</Suspense>
   }
-}
-
-// ===== BLOCK APPENDED BELOW =====
-const vscMenus = ['File', 'Edit', 'Selection', 'View', 'Go', 'Run', 'Terminal', 'Help']
-
-export function VscMenuBar() {
-  return (
-    <div className="vsc-menubar">
-      <span className="vsc-menubar-brand">
-        <VscodeLogo size={17} />
-      </span>
-      {vscMenus.map((item) => (
-        <span
-          key={item}
-          className={item === 'File' ? 'is-clickable' : undefined}
-          data-appmenu={item === 'File' ? 'file' : undefined}
-        >
-          {item}
-        </span>
-      ))}
-    </div>
-  )
-}
-
-export function ActivityBar() {
-  return (
-    <div className="vsc-activity">
-      <button type="button" className="vsc-act is-active" aria-label="Explorer">
-        <Codicon name="files" size={24} />
-      </button>
-      <button type="button" className="vsc-act" aria-label="Search">
-        <Codicon name="search" size={24} />
-      </button>
-      <button type="button" className="vsc-act" aria-label="Source Control">
-        <Codicon name="source-control" size={24} />
-        <span className="vsc-act-badge">1</span>
-      </button>
-      <button type="button" className="vsc-act" aria-label="Run and Debug">
-        <Codicon name="debug-alt" size={24} />
-      </button>
-      <button type="button" className="vsc-act" aria-label="Extensions">
-        <Codicon name="extensions" size={24} />
-      </button>
-      <button type="button" className="vsc-act vsc-act-bottom" aria-label="Accounts">
-        <Codicon name="account" size={24} />
-      </button>
-      <button type="button" className="vsc-act" aria-label="Settings">
-        <Codicon name="settings-gear" size={24} />
-      </button>
-    </div>
-  )
 }
 
 // Easter-egg files a curious user can click in the Explorer. They open in the
@@ -270,11 +222,10 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
   ]
 
   return (
-    <div className="vsc">
-      <VscMenuBar />
-      <div className="vsc-body">
-        <ActivityBar />
-        <aside className="vsc-side">
+    <VscodeFrame
+      fileName={sourceFile}
+      sidebar={
+        <>
           <div className="vsc-side-title">
             EXPLORER
             <span>⋯</span>
@@ -340,10 +291,10 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
               </button>
             ))}
           </div>
-        </aside>
-
-        <section className="vsc-editor">
-          <div className="vsc-tabs">
+        </>
+      }
+      tabs={
+        <>
             <button
               type="button"
               className={view === 'code' && !openEgg ? 'vsc-tab is-active' : 'vsc-tab'}
@@ -397,8 +348,10 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
               </button>
               <span aria-hidden="true">⋯</span>
             </div>
-          </div>
-          <div className="vsc-breadcrumb">
+        </>
+      }
+      breadcrumbs={
+        <>
             <span>{doc.projectName}</span>
             <ChevronRight size={12} aria-hidden="true" />
             {openEgg ? (
@@ -410,9 +363,32 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
                 <span>{sourceFile}</span>
               </>
             )}
+        </>
+      }
+      panel={
+        <div className="vsc-panel">
+          <div className="vsc-panel-tabs">
+            <button type="button">PROBLEMS</button>
+            <button type="button">OUTPUT</button>
+            <button type="button" className="is-active"><Codicon name="terminal" size={14} /> TERMINAL</button>
+            <button type="button">PORTS</button>
           </div>
-          <div className={view === 'code' ? 'vsc-editor-scroll is-monaco' : 'vsc-editor-scroll'}>
-            {view === 'code' ? (
+          <pre className="vsc-terminal">{terminal.join('\n')}</pre>
+        </div>
+      }
+      status={
+        <>
+          <span className="vsc-status-remote"><Codicon name="remote" size={14} /></span>
+          <span className="vsc-status-accent"><Codicon name="git-branch" size={13} /> main</span>
+          <span><Codicon name="sync" size={13} /> 0↓ 0↑</span>
+          <span><Codicon name="error" size={13} /> 0 <Codicon name="warning" size={13} /> 0</span>
+          <span className="vsc-status-right">Ln 1, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span>LF</span>
+          <span>Markdown <Codicon name="check" size={13} /></span><span><Codicon name="bell" size={13} /></span>
+        </>
+      }
+      contentClassName={view === 'code' ? 'is-monaco' : undefined}
+    >
+      {view === 'code' ? (
               <MonacoBoundary fallback={<CodeEditor text={eggBody ?? body} baseUrl={openEgg ? undefined : doc.sourceUrl} />}>
                 <MonacoCode text={eggBody ?? body} />
               </MonacoBoundary>
@@ -423,46 +399,7 @@ export function VscodeSkin({ doc }: { doc: DocumentRecord }) {
                 <MarkdownContent markdown={eggBody ?? body} baseUrl={openEgg ? undefined : doc.sourceUrl} />
               </div>
             )}
-          </div>
-          <div className="vsc-panel">
-            <div className="vsc-panel-tabs">
-              <button type="button">PROBLEMS</button>
-              <button type="button">OUTPUT</button>
-              <button type="button" className="is-active">
-                <Codicon name="terminal" size={14} /> TERMINAL
-              </button>
-              <button type="button">PORTS</button>
-            </div>
-            <pre className="vsc-terminal">{terminal.join('\n')}</pre>
-          </div>
-        </section>
-      </div>
-
-      <div className="vsc-status">
-        <span className="vsc-status-remote">
-          <Codicon name="remote" size={14} />
-        </span>
-        <span className="vsc-status-accent">
-          <Codicon name="git-branch" size={13} /> main
-        </span>
-        <span>
-          <Codicon name="sync" size={13} /> 0↓ 0↑
-        </span>
-        <span>
-          <Codicon name="error" size={13} /> 0 <Codicon name="warning" size={13} /> 0
-        </span>
-        <span className="vsc-status-right">Ln 1, Col 1</span>
-        <span>Spaces: 2</span>
-        <span>UTF-8</span>
-        <span>LF</span>
-        <span>
-          Markdown <Codicon name="check" size={13} />
-        </span>
-        <span>
-          <Codicon name="bell" size={13} />
-        </span>
-      </div>
-    </div>
+    </VscodeFrame>
   )
 }
 
