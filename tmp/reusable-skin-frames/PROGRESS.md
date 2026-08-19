@@ -148,3 +148,14 @@
 - 截图：`office-tools-merged-{slack,feishu,dingtalk}-{desktop,mobile}.jpg`，均位于 `tmp/reusable-skin-frames/screenshots/`。
 - 用户验收入口：`http://localhost:3000/zh/puzzle/ritual?office=slack`；Chrome 已保留该页并打开调查工具面板。
 - 状态：达到 `READY_FOR_ACCEPTANCE`；候选服务仅保留 `3000`，不 push、不合并 `main`、不部署。
+
+## 聊天公文包 rebase 后闭合（2026-08-19）
+
+- 汤问 integration 已 rebase 到最新本地 `main` `1b954acad8e58665bd7a8fb28dba8828de956ec9`；当前 tip 为 `47da4e24c fix(office): 让 Excel 筛选复用主线评分可用性`。聊天公文包实现对应 `476c54605 fix(office): 将聊天办公工具合并为右上公文包入口`，rebase 兼容测试为 `8065b5994 test(office): 让办公验收覆盖反馈入口和六人房容量`。
+- rebase 冲突保留主线真实行为：marketing layout 同时保留 `OfficeRouteShell` 与 `FeedbackFloatingButton`，mobile navbar 同时保留 `Badge` 与 office selector；主线 `ca6b1e659 perf(stats): 将谜题统计改为单题缓存读取` 已 supersede 旧 stats retry patch。Excel 主线评分可用性冲突由 `47da4e24c` 闭合。
+- Rebase 后自动验证：`pnpm exec vitest run src/components/puzzle/office-chat/__tests__/office-chat.test.tsx src/components/office/root/office-route-shell.test.tsx src/components/layout/navbar-mobile.test.tsx src/hooks/__tests__/usePuzzleStats.test.ts src/components/puzzle/__tests__/puzzle-grid.test.tsx src/components/puzzle/puzzle-grid/PuzzleCard.test.tsx src/components/puzzle/puzzle-grid/office-excel/OfficeExcelBackgroundGuard.test.tsx src/components/puzzle/puzzle-grid/office-excel/OfficeExcelGrid.test.tsx` 输出 `8 passed`、`94 passed`；`pnpm exec biome check .` 检查 `1049` 个文件且无修改；`pnpm build` PASS（含 typecheck 与 `3962` 个静态页面）；`git diff --check main...HEAD` PASS。
+- Rebase 后 fresh Chrome 排除旧 chunk/cache：全新 tab 正常加载 `http://localhost:3000/zh/puzzle/ritual?office=slack`，未复现 `Something went wrong`、`SyntaxError` 或 `ChunkLoadError`；Next dev 服务端正常编译 puzzle route，页面 console error `0`。
+- Chrome desktop `1440x1000`：Slack、飞书、钉钉分别只有一个 `data-appmenu="file"` 与一个 `BriefcaseBusiness`；入口分别位于 `.sl-chan-actions`、`.lk-convo-actions`、`.dt-head-actions`。三者 frame/stage 均 `1440/1440`、横向溢出 `0`，完整调查工具面板真实可见；Slack “设置”命令执行前关闭 Popover，再打开设置 dialog。
+- Chrome mobile `390x844`：三者均只有一个公文包入口、横向溢出 `0`；面板为 `280px` 宽且完整落在 viewport 内。临时 viewport override 已恢复。
+- 六张截图已覆盖为真实 JPEG：`office-tools-merged-{slack,feishu,dingtalk}-{desktop,mobile}.jpg`，分辨率分别为 `1440x1000` 与 `390x844`。Chrome 只保留唯一 Slack 验收页并打开公文包面板；本机仅监听候选服务 `3000`，`4311/4312/3415` 均未运行。
+- 状态：重新达到 `READY_FOR_ACCEPTANCE`；不 push、不合并 `main`、不部署。
