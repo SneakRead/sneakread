@@ -125,3 +125,12 @@
 - Chrome mobile：Slack 在 `390x844` 下 target center/arrow center 均为 `362px`，delta 0、横向溢出 0；临时 viewport 已恢复。
 - 截图：`tmp/reusable-skin-frames/screenshots/office-coach-slack-right-desktop.png`、`office-coach-slack-right-mobile.png`、`office-coach-word-left-desktop.png`。保留验收页：`http://coach.localhost:3000/zh/puzzle/ritual?office=slack`。
 - 状态：达到 `READY_FOR_ACCEPTANCE`；候选服务仅保留 `3000`，不 push、不合并 `main`、不部署。
+
+## 飞书引导真实按钮锚点修正（2026-08-19）
+
+- 用户截图反馈：飞书右上引导仍像指向办公工具右侧空框。浏览器测量确认 `data-appmenu="file"` 是 package 提供的 `34x34` 外层 slot，真实 `OfficeChatTools` button/svg 为 `24x24`；旧 ring 在外层 slot 上再扩 5px，形成 `44x42` 大框，造成视觉错位。
+- 汤问 lane commit：`809aa77da fix(office): 让飞书引导高亮真实办公按钮`；Terra `PASS`。串行汇总为 integration commit `51dd8225d fix(office): 让飞书引导高亮真实办公按钮`。
+- 实现：coach 找到 `data-office-skin-selector` / `data-appmenu="file"` owner 后，优先锚定 owner 自身或后代的真实 `button/[role="button"]`；只有没有交互节点时才回退 owner。文档皮肤直接按钮路径保持不变，飞书/钉钉/Slack 的 slot wrapper 路径改为真实 trigger。
+- 自动验证：focused Vitest `3/3` PASS、Biome PASS、`git diff --check` PASS；测试显式构造 `34px wrapper -> 24px button` 并验证箭头中心按 button 定位。Terra 只读沙箱无法创建 Vitest 临时目录，但静态复核、Biome 和 diff-check 通过并最终 `PASS`；父进程测试证据有效。
+- Chrome `350px` 复测飞书：owner `34x34`、button `24x24`；fresh reload 后 ring 从旧 `44x42` 收紧为 `34x32`，ring/button/arrow center 均为 `317px`，delta 0、横向溢出 0。截图：`tmp/reusable-skin-frames/screenshots/office-coach-feishu-real-trigger-mobile.png`。
+- 状态：达到 `READY_FOR_ACCEPTANCE`；候选服务仅保留 `3000`，不 push、不合并 `main`、不部署。
