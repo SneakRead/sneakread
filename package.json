@@ -15,6 +15,7 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-ssr.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:client": "tsc -b && vite build",
     "lint": "oxlint",
+    "check:reader": "node --experimental-strip-types scripts/check-reader.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -363,22 +363,76 @@ function trimLeadingNav(lines: string[]) {
   // ("[Watch the final live…](url)") is real content, not navigation —
   // otherwise link-dense homepages have their first prose line down in the
   // footer and everything above it gets eaten.
-  const proseLength = (raw: string) => {
-    const t = raw.trim()
-    if (/^([#>|]|[-*+]\s|!\[)/.test(t)) return 0
-    const visible = t
+  const visibleText = (raw: string) =>
+    raw
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
       .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
       .trim()
-    return visible.length
+  const proseLength = (raw: string) => {
+    const t = raw.trim()
+    if (/^([#>|]|[-*+]\s|!\[)/.test(t)) return 0
+    return visibleText(t).length
+  }
+  // The filler a menu is padded with: a short bare label between two groups
+  // ("Tools", "Appearance"), a collapsible group's own toggle ("- [x] Tools"),
+  // or a logo — a link carrying no text of its own, image or not. No sentence,
+  // no link with words in it, so a body of short lines is never mistaken for it.
+  const isChromeLabel = (raw: string) => {
+    const t = raw.trim().replace(/^[-*+]\s+(\[[x ]\]\s*)?/i, '')
+    if (!t) return false
+    if (/\]\(/.test(t)) return visibleText(t) === ''
+    if (/[.!?:]$/.test(t) || /[[\]()#>|]/.test(t)) return false
+    return t.length <= 30 && t.split(/\s+/).length <= 4
   }
   const firstProse = lines.findIndex((line) => proseLength(line) > 120)
-  if (firstProse <= 0) return lines
-  // Safety valve: a preamble is a header, not half the document. If the
-  // heuristic wants to delete most of the page, it is wrong — keep everything.
-  if (firstProse > lines.length * 0.5) return lines
+  // A long paragraph is the best anchor for "the body starts here", but short
+  // pages (disambiguation stubs, link lists) have none, and on a nav-heavy site
+  // the first one can sit below the halfway mark — both cases used to return
+  // the sidebar intact. Fall back to the end of the leading menu run, which
+  // needs no paragraph at all.
+  if (firstProse <= 0 || firstProse > lines.length * 0.5) {
+    return trimNavRun(lines, isNavish, isChromeLabel)
+  }
   const navCount = lines.slice(0, firstProse).filter(isNavish).length
   return navCount >= 5 ? lines.slice(firstProse) : lines
+}
+
+// The run of menu items that opens the page. It starts at the first navish line
+// (skipping the reader's own "Title:/URL Source:" header) and runs while every
+// line is either a menu item or a chrome label between menu groups — so it ends
+// exactly at the first line that could be content, and a body of short bullets
+// is never swallowed. A no-op unless the run holds at least NAV_RUN_MIN items.
+const NAV_RUN_MIN = 5
+function trimNavRun(
+  lines: string[],
+  isNavish: (line: string) => boolean,
+  isChromeLabel: (line: string) => boolean,
+) {
+  const firstNav = lines.findIndex(isNavish)
+  // A menu that only shows up a third of the way down is not a preamble.
+  if (firstNav < 0 || firstNav > lines.length * 0.3) return lines
+  let navCount = 0
+  let end = firstNav
+  // Wikis drop the article's own H1 in the middle of the sidebar, so one
+  // heading may be crossed — but only if the menu really resumes after it.
+  // Otherwise the heading is the start of the body (a 404 page's "Error 404").
+  let headingAt = -1
+  let navBeforeHeading = 0
+  for (; end < lines.length; end++) {
+    const line = lines[end].trim()
+    if (!line) continue
+    if (isNavish(line)) navCount++
+    else if (isChromeLabel(line)) continue
+    else if (headingAt < 0 && /^#{1,6}\s+\S/.test(line) && line.length <= 80) {
+      headingAt = end
+      navBeforeHeading = navCount
+    } else break
+  }
+  if (headingAt >= 0 && navCount === navBeforeHeading) end = headingAt
+  // Fewer items than a menu has, or nothing but menu (the page really is a link
+  // list) — either way, keep the page whole.
+  if (navCount < NAV_RUN_MIN || end >= lines.length) return lines
+  return lines.slice(end)
 }
 
 function readerBoilerplateCandidate(line = '') {
@@ -413,6 +467,11 @@ function isReaderBoilerplateLine(line: string, nextLine = '') {
     /^Navigation$/i,
     /^Contribute$/i,
     /^Personal tools$/i,
+    // MediaWiki's "Appearance" side panel — the sentences it ships with. The
+    // bare labels around them ("Text", "Width", "Color") are left alone: they
+    // are ordinary section headings on plenty of real articles.
+    /^This page (always uses small font size|is always in (light|dark) mode)\.?$/i,
+    /^The content is as wide as possible for your browser window\.?$/i,
     /^Toggle .*(subsection|section|the table of contents)/i,
     /^\[?edit\]?(\([^)]*\))?( links| source| section)?$/i,
     /^Retrieved from /i,
