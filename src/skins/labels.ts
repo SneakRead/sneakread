@@ -1,7 +1,7 @@
-// Resolve a skin's user-facing name for the current language. Only Feishu/Lark
-// carries locale overrides (飞书/飞书文档 ⇄ Lark/Lark Docs); every other skin
-// returns its single worldwide name. Leaf module — imports only types, so both
-// the app shell and the shared skin chrome can use it without import cycles.
+// Resolve a skin's user-facing name for the current language. Most skins use
+// one worldwide name; `i18nNames` overrides it where a product has a real
+// regional name (飞书, Google 文档, 钉钉, …). Leaf module — imports only types,
+// so both the app shell and the shared skin chrome can use it without cycles.
 import type { Skin } from '../core/types'
 import type { Lang } from '../i18n'
 
