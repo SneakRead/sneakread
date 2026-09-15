@@ -4,7 +4,7 @@
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/SneakRead/sneakread?style=flat&logo=github)](https://github.com/SneakRead/sneakread) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) · [sneakread.com](https://sneakread.com) · 纯前端、无后端、无账号 · [English](README.md)
 
-粘贴任意公开网址，SneakRead 通过阅读器把它抓成正文，然后**全屏渲染成一个真实的桌面软件** —— VS Code、Claude Code、Word、WPS、Google Docs、Notion、Slack、飞书、钉钉、企业微信、Teams、Gmail、Excel 或 Outlook —— 让「看网页」看起来像「在工作」。品牌：全球叫 **SneakRead**，中文叫 **摸鱼**。
+粘贴任意公开网址，SneakRead 通过阅读器把它抓成正文，然后**全屏渲染成一个真实的桌面软件** —— VS Code、Claude Code、Word、WPS、Google 文档、Notion、Slack、飞书、钉钉、企业微信、Teams、Gmail、Excel 或 Outlook —— 让「看网页」看起来像「在工作」。品牌：全球叫 **SneakRead**，中文叫 **摸鱼**。
 
 ![BBC 世界杯首页，此刻是一份 Word 文档——真功能区、真字数统计、真状态栏](docs/screenshots/zh-word.jpg)
 
@@ -25,7 +25,7 @@
 | Word | 标题栏、Colorful 功能区、标尺、画布上的纸张、状态栏 | 干净的文章 |
 | VS Code | 完整工作台：活动栏、资源管理器、**真 Monaco 编辑器**、终端、minimap | 源码 markdown |
 | Claude Code | 跑着 AI 编码助手的 macOS 终端：工具调用、流式回答、context 余量 | 文章当成 AI 的回答 |
-| Google Docs | 文档顶栏、菜单、药丸工具栏、页面 | 干净的文章 |
+| Google 文档 | 文档顶栏、菜单、药丸工具栏、页面 | 干净的文章 |
 | Notion | 侧栏、List view 数据库、右侧 peek 面板与属性区 | 文章当成一个页面 |
 | 飞书文档 | 面包屑、目录栏、AI 速览、分享按钮、可选署名水印 | 干净的云文档 |
 | Slack | 深紫侧栏、频道列表、消息流、输入框 | 文章拆成一串消息 |
